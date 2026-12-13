@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zekiye İlman — Computer Engineering Portfolio</title>
+  <meta name="description" content="Portfolio of Zekiye İlman — Final-year Computer Engineering student at Bartın University specializing in AI, Computer Vision, Cloud-Native Systems, Network Optimization, and Embedded Systems." />
+  <meta property="og:title" content="Zekiye İlman — Computer Engineering Portfolio" />
+  <meta property="og:description" content="AI, Computer Vision, Cloud-Native Systems, Network Optimization & Embedded Systems. Seeking 7+1 Industry Placement." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='50%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='600' font-size='26' fill='%23ffffff'%3EZI%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Exo+2:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Zekiye İlman Home">
+        <span class="brand-mark">ZI</span>
+        <span class="brand-text">Zekiye İlman</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#focus" data-i18n="nav.focus">Focus</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="tr">TR</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.status">Seeking 7+1 Industry Placement · 2026–2027</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-name">Zekiye İlman</span>
+            <span class="hero-role" data-i18n="hero.role">Computer Engineering Student building AI, Cloud-Native &amp; Embedded Systems.</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero.lead">
+            Final-year Computer Engineering student at Bartın University (B.Sc., 2023–2027). I engineer end-to-end systems spanning computer vision, machine learning, Kubernetes/GKE microservices, intelligent network optimization, and STM32/ESP32 embedded software.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span data-i18n="hero.ctaProjects">Explore Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14m-7-7 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary" data-i18n="hero.ctaContact">Get in Touch</a>
+          </div>
+
+          <div class="hero-links">
+            <a href="https://github.com/zekiyeilman" target="_blank" rel="noopener noreferrer" class="social-chip">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+              </svg>
+              <span>github.com/zekiyeilman</span>
+            </a>
+            <a href="https://www.linkedin.com/in/zekiye-ilman/" target="_blank" rel="noopener noreferrer" class="social-chip">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path>
+              </svg>
+              <span>linkedin.com/in/zekiye-ilman</span>
+            </a>
+            <button type="button" class="social-chip copy-email-btn" data-email="zekiyeilman004@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+              <span>zekiyeilman004@gmail.com</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Engineering Dossier Card -->
+        <aside class="dossier-card reveal" aria-label="Engineering Summary">
+          <div class="dossier-header">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="dossier-tag">SYS.PROFILE // ONLINE</span>
+          </div>
+
+          <div class="dossier-body">
+            <div class="dossier-row">
+              <span class="dossier-key" data-i18n="dossier.educationKey">Education</span>
+              <span class="dossier-val" data-i18n="dossier.educationVal">B.Sc. Computer Engineering · Bartın Univ.</span>
+            </div>
+            <div class="dossier-row">
+              <span class="dossier-key" data-i18n="dossier.locationKey">Location</span>
+              <span class="dossier-val">Bolu / Bartın, Türkiye</span>
+            </div>
+            <div class="dossier-row">
+              <span class="dossier-key" data-i18n="dossier.leadershipKey">Leadership</span>
+              <span class="dossier-val" data-i18n="dossier.leadershipVal">Co-Founder @ AI Club · TEKNOFEST Captain</span>
+            </div>
+            <div class="dossier-row">
+              <span class="dossier-key" data-i18n="dossier.englishKey">English</span>
+              <span class="dossier-val" data-i18n="dossier.englishVal">Erasmus+ B2 (Score: 78.00)</span>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span class="metric-num">10</span>
+              <span class="metric-label" data-i18n="metrics.projects">Shipped Projects</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">28K+</span>
+              <span class="metric-label" data-i18n="metrics.ml">ML Records · 0.86 Recall</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">250</span>
+              <span class="metric-label" data-i18n="metrics.network">Node QoS Topologies</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-num">120h</span>
+              <span class="metric-label" data-i18n="metrics.cyber">Siber Vatan Certified</span>
+            </div>
+          </div>
+
+          <div class="dossier-footer">
+            <span class="code-badge">PyTorch · OpenCV</span>
+            <span class="code-badge">FastAPI · React · Three.js</span>
+            <span class="code-badge">Kubernetes / GKE</span>
+            <span class="code-badge">STM32 · ESP32</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Core Focus Pillars -->
+    <section class="section" id="focus">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="focus.eyebrow">01 / Engineering Domains</span>
+          <h2 class="section-title" data-i18n="focus.title">Core Areas of Focus</h2>
+          <p class="section-desc" data-i18n="focus.desc">
+            Bridging applied AI research, cloud-native deployment, and low-level hardware engineering to build reliable, measurable systems.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal">
+            <div class="pillar-index">01</div>
+            <h3 data-i18n="focus.p1Title">AI &amp; Computer Vision</h3>
+            <p data-i18n="focus.p1Desc">
+              Human pose estimation, semantic clothing segmentation, imbalanced-class ML workflows, and predictive modeling with Python, MediaPipe, SegFormer, Scikit-learn, and XGBoost.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-index">02</div>
+            <h3 data-i18n="focus.p2Title">Cloud &amp; Network Optimization</h3>
+            <p data-i18n="focus.p2Desc">
+              Containerized microservices on Google Kubernetes Engine (GKE), automated CI/CD pipelines, and metaheuristic &amp; reinforcement learning QoS routing on large network topologies.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-index">03</div>
+            <h3 data-i18n="focus.p3Title">Embedded &amp; Systems Engineering</h3>
+            <p data-i18n="focus.p3Desc">
+              Real-time autonomous vehicle navigation on Arduino/ESP32, low-level STM32 ARM driver development with HAL and interrupts, ROS 2, and x86/x64 assembler architecture in Java.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-index">04</div>
+            <h3 data-i18n="focus.p4Title">Cybersecurity &amp; Leadership</h3>
+            <p data-i18n="focus.p4Desc">
+              120-hour Siber Vatan training in penetration testing, malware analysis, and reverse engineering—combined with founding-board club leadership and TEKNOFEST team captaincy.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head section-head-split reveal">
+          <div>
+            <span class="eyebrow" data-i18n="projects.eyebrow">02 / Selected Engineering Work</span>
+            <h2 class="section-title" data-i18n="projects.title">Projects &amp; Systems</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by category" id="projectFilters">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+              <span data-i18n="projects.filterAll">All</span>
+              <span class="filter-count">10</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">
+              <span data-i18n="projects.filterAI">AI &amp; Vision</span>
+              <span class="filter-count">3</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="cloud" role="tab" aria-selected="false">
+              <span data-i18n="projects.filterCloud">Cloud &amp; Networks</span>
+              <span class="filter-count">2</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="embedded" role="tab" aria-selected="false">
+              <span data-i18n="projects.filterEmbedded">Embedded &amp; Systems</span>
+              <span class="filter-count">3</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="apps" role="tab" aria-selected="false">
+              <span data-i18n="projects.filterApps">Web &amp; Mobile</span>
+              <span class="filter-count">2</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Experience, Education & Certifications -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="exp.eyebrow">03 / Background &amp; Credentials</span>
+          <h2 class="section-title" data-i18n="exp.title">Experience, Education &amp; Certifications</h2>
+        </div>
+
+        <div class="exp-layout">
+          <!-- Timeline -->
+          <div class="timeline reveal">
+            <article class="timeline-item">
+              <div class="timeline-meta">
+                <span class="timeline-date">2023 – 2027 (Expected)</span>
+                <span class="timeline-badge" data-i18n="exp.badgeEdu">Education</span>
+              </div>
+              <h3 data-i18n="exp.eduTitle">B.Sc. in Computer Engineering</h3>
+              <p class="timeline-org">Bartın University · Bartın, Türkiye</p>
+              <p class="timeline-desc" data-i18n="exp.eduDesc">
+                Building a strong foundation across algorithms, software architecture, artificial intelligence, cloud computing, network optimization, and embedded systems. Preparing for a 7+1 industry placement (one-semester workplace-based engineering training).
+              </p>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-meta">
+                <span class="timeline-date" data-i18n="exp.clubDate">Dec 2024 – Present</span>
+                <span class="timeline-badge accent" data-i18n="exp.badgeLead">Leadership</span>
+              </div>
+              <h3 data-i18n="exp.clubTitle">Founding Board Member</h3>
+              <p class="timeline-org" data-i18n="exp.clubOrg">Bartın University AI and Data Science Club</p>
+              <p class="timeline-desc" data-i18n="exp.clubDesc">
+                Co-founded the student AI &amp; Data Science community on campus; coordinate technical workshops, peer learning initiatives, and collaborative student engineering projects.
+              </p>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-meta">
+                <span class="timeline-date">2025</span>
+                <span class="timeline-badge accent" data-i18n="exp.badgeCaptain">Team Captain</span>
+              </div>
+              <h3 data-i18n="exp.teknoTitle">Team Captain — DeepCare Team</h3>
+              <p class="timeline-org">TEKNOFEST AI in Healthcare</p>
+              <p class="timeline-desc" data-i18n="exp.teknoDesc">
+                Led the DeepCare Team for the TEKNOFEST Artificial Intelligence in Healthcare competition, coordinating AI model development, architecture decisions, and project delivery.
+              </p>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-meta">
+                <span class="timeline-date" data-i18n="exp.siberDate">Dec 2024 – Oct 2025</span>
+                <span class="timeline-badge" data-i18n="exp.badgeCyber">Cybersecurity</span>
+              </div>
+              <h3 data-i18n="exp.siberTitle">Cybersecurity Trainee — Siber Vatan Program</h3>
+              <p class="timeline-org">Siber Vatan / BAKKA · 120 Hours</p>
+              <p class="timeline-desc" data-i18n="exp.siberDesc">
+                Completed intensive hands-on cybersecurity training covering penetration testing, malware analysis, reverse engineering, and practical security analysis.
+              </p>
+            </article>
+          </div>
+
+          <!-- Right column: Certifications & Languages -->
+          <div class="credentials-col reveal">
+            <div class="cred-card">
+              <div class="cred-header">
+                <span class="cred-kicker" data-i18n="certs.kicker">Verified Certifications</span>
+              </div>
+
+              <div class="cert-item">
+                <div class="cert-top">
+                  <h3 data-i18n="certs.c1Title">Siber Vatan (Cyber Homeland) Training Program</h3>
+                  <span class="cert-year">2025</span>
+                </div>
+                <p class="cert-org">Siber Vatan / BAKKA · 120 Hours</p>
+                <a href="https://drdogrulama.sanayi.gov.tr/tr/verify/52203285862155" target="_blank" rel="noopener noreferrer" class="cert-verify">
+                  <span data-i18n="certs.verify">Verify Credential (ID: 52203285862155)</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 17 17 7M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+
+              <div class="cert-item">
+                <div class="cert-top">
+                  <h3 data-i18n="certs.c2Title">Erasmus+ English Proficiency Certificate</h3>
+                  <span class="cert-year">2025</span>
+                </div>
+                <p class="cert-org">B2 Level · Score: 78.00</p>
+              </div>
+            </div>
+
+            <div class="cred-card">
+              <div class="cred-header">
+                <span class="cred-kicker" data-i18n="langs.kicker">Languages</span>
+              </div>
+              <div class="lang-list">
+                <div class="lang-row">
+                  <span class="lang-name" data-i18n="langs.tr">Turkish</span>
+                  <span class="lang-level" data-i18n="langs.trLevel">Native / Bilingual</span>
+                </div>
+                <div class="lang-row">
+                  <span class="lang-name" data-i18n="langs.en">English</span>
+                  <span class="lang-level" data-i18n="langs.enLevel">Professional Working (B2 · 78.00)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Matrix -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="skills.eyebrow">04 / Technical Stack</span>
+          <h2 class="section-title" data-i18n="skills.title">Tools, Frameworks &amp; Capabilities</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-panel reveal">
+            <h3 data-i18n="skills.g1">Programming Languages</h3>
+            <div class="skill-tags">
+              <span>Python</span><span>TypeScript</span><span>Java</span><span>C</span><span>C++</span><span>C#</span><span>SQL</span><span>HTML / CSS</span>
+            </div>
+          </div>
+
+          <div class="skill-panel reveal">
+            <h3 data-i18n="skills.g2">AI, Computer Vision &amp; Data Science</h3>
+            <div class="skill-tags">
+              <span>PyTorch</span><span>OpenCV</span><span>Hugging Face</span><span>Diffusers</span><span>SegFormer</span><span>MediaPipe</span><span>Scikit-learn</span><span>XGBoost</span><span>Random Forest</span><span>Reinforcement Learning</span><span>Pandas</span><span>NumPy</span><span>NetworkX</span><span>Plotly</span>
+            </div>
+          </div>
+
+          <div class="skill-panel reveal">
+            <h3 data-i18n="skills.g3">Cloud, DevOps &amp; Network Optimization</h3>
+            <div class="skill-tags">
+              <span>Docker</span><span>Kubernetes</span><span>Google Kubernetes Engine (GKE)</span><span>Microservices</span><span>CI/CD</span><span>QoS Network Routing</span><span>Git</span><span>Linux</span><span>ROS 2</span>
+            </div>
+          </div>
+
+          <div class="skill-panel reveal">
+            <h3 data-i18n="skills.g4">Embedded Systems &amp; Hardware</h3>
+            <div class="skill-tags">
+              <span>STM32</span><span>ARM Architecture</span><span>OpenOCD</span><span>ST-Link</span><span>Arduino / ESP32</span><span>HAL &amp; Interrupts</span>
+            </div>
+          </div>
+
+          <div class="skill-panel reveal">
+            <h3 data-i18n="skills.g5">Full-Stack, 3D Web &amp; Cybersecurity</h3>
+            <div class="skill-tags">
+              <span>FastAPI</span><span>React</span><span>Three.js</span><span>Gradio</span><span>Streamlit</span><span>Selenium</span><span>Blender (Headless)</span><span>SQLAlchemy</span><span>.NET MAUI</span><span>XAML</span><span>Penetration Testing</span><span>Malware Analysis</span><span>Reverse Engineering</span><span>Security Analysis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <span class="eyebrow" data-i18n="contact.eyebrow">05 / Let's Connect</span>
+            <h2 class="section-title" data-i18n="contact.title">Open to 7+1 Industry Placements &amp; Engineering Teams</h2>
+            <p class="section-desc" data-i18n="contact.desc">
+              Looking for a proactive final-year Computer Engineering intern for your AI, Cloud/DevOps, Backend, or Embedded team? Reach out directly via email, LinkedIn, or phone.
+            </p>
+            <div class="contact-actions">
+              <a href="mailto:zekiyeilman004@gmail.com?subject=7%2B1%20Industry%20Placement%20%2F%20Engineering%20Opportunity" class="btn btn-primary">
+                <span data-i18n="contact.emailBtn">Send an Email</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14m-7-7 7 7-7 7"></path>
+                </svg>
+              </a>
+              <button type="button" class="btn btn-secondary copy-email-btn" data-email="zekiyeilman004@gmail.com" data-i18n="contact.copyBtn">
+                Copy Email Address
+              </button>
+              <button type="button" class="btn btn-ghost" id="printBtn" data-i18n="contact.printBtn">
+                Print / Save PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
+              <a href="mailto:zekiyeilman004@gmail.com">zekiyeilman004@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label" data-i18n="contact.phoneLabel">Phone</span>
+              <a href="tel:+905075544515">+90 507 554 4515</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/zekiye-ilman/" target="_blank" rel="noopener noreferrer">linkedin.com/in/zekiye-ilman</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">GitHub</span>
+              <a href="https://github.com/zekiyeilman" target="_blank" rel="noopener noreferrer">github.com/zekiyeilman</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label" data-i18n="contact.locLabel">Location</span>
+              <span>Bolu / Bartın, Türkiye</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Zekiye İlman. <span data-i18n="footer.rights">Built with precision &amp; clean engineering.</span></p>
+      <div class="footer-links">
+        <a href="https://github.com/zekiyeilman" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/zekiye-ilman/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#top" data-i18n="footer.top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <div class="modal-meta">
+        <span class="project-cat" id="modalCategory"></span>
+        <span class="project-year" id="modalYear"></span>
+      </div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-summary" id="modalSummary"></p>
+      <div class="modal-section">
+        <h4 data-i18n="modal.highlights">Key Engineering Highlights</h4>
+        <ul class="modal-bullets" id="modalBullets"></ul>
+      </div>
+      <div class="modal-section">
+        <h4 data-i18n="modal.stack">Technologies Used</h4>
+        <div class="project-tags" id="modalTags"></div>
+      </div>
+      <div class="modal-actions">
+        <a href="https://github.com/zekiyeilman" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="modal.github">
+          View GitHub Profile
+        </a>
+        <button type="button" class="btn btn-secondary" id="modalDismiss" data-i18n="modal.close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
