@@ -26,9 +26,9 @@ const i18n = {
     "sim.resume": "Resume",
     "showcase.contrib": "Technical contribution",
     "showcase.outcome": "Outcome",
-    "showcase.vtonBadge": "simulated garment fit & segmentation",
+    "showcase.vtonBadge": "SegFormer semantic segmentation & fit heatmap",
     "showcase.vtonCaption":
-      "Garments glide off the hanger onto pose landmarks with real-time segmentation & fit heatmap. Switch S / M / L or hover to inspect.",
+      "3D anatomical mesh, multi-class SegFormer masks, and real-time Fit Heatmap tension zones. Switch S / M / L or hover over regions to inspect.",
     "showcase.vtonTitle": "Kabin360 — Size-Aware VTON",
     "showcase.vtonSub": "AI-powered 360° virtual try-on & 3D mannequin platform",
     "showcase.vtonIntro":
@@ -190,9 +190,9 @@ const i18n = {
     "sim.resume": "Devam et",
     "showcase.contrib": "Teknik katkım",
     "showcase.outcome": "Ortaya çıkan",
-    "showcase.vtonBadge": "temsili segmentasyon & beden uyumu",
+    "showcase.vtonBadge": "SegFormer semantik segmentasyon & uyum ısı haritası",
     "showcase.vtonCaption":
-      "Kıyafetler askıdan eklem noktalarına hizalanır; gerçek zamanlı segmentasyon ve darlık/bolluk analizi çalışır. S / M / L seç veya imleci gezdir.",
+      "3B anatomik gövde ağı, çok sınıflı SegFormer maskeleri ve gerçek zamanlı darlık/bolluk ısı haritası. S / M / L seç veya bölgelerin üzerinde imleci gezdir.",
     "showcase.vtonTitle": "Kabin360 — Beden Duyarlı VTON",
     "showcase.vtonSub": "Yapay zeka destekli 360° sanal giydirme ve 3B manken platformu",
     "showcase.vtonIntro":
@@ -724,15 +724,13 @@ langButtons.forEach((btn) => {
 function getProjectAnimHtml(projectId) {
   const visuals = {
     vton: {
-      label: "hanger · 360° fit",
+      label: "segformer · 3d mesh",
       svg: `<svg viewBox="0 0 110 38" fill="none">
-        <line x1="6" y1="6" x2="48" y2="6" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
-        <g class="anim-hanger">
-          <path d="M24 6 C24 3, 28 3, 28 6 C28 8, 25 9, 25 11 L11 19 L39 19 L25 11" stroke="var(--accent-bright)" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M14 19 L12 34 L38 34 L36 19" stroke="var(--accent-2)" stroke-width="1.5" fill="rgba(99,102,241,0.12)"/>
-        </g>
-        <line class="anim-scan" x1="58" y1="19" x2="102" y2="19" stroke="var(--accent-bright)" stroke-width="1.6"/>
-        <rect x="64" y="8" width="32" height="22" rx="4" stroke="var(--border-strong)" stroke-dasharray="3 2"/>
+        <rect x="10" y="6" width="38" height="26" rx="5" stroke="var(--accent-bright)" stroke-width="1.4" fill="rgba(6,182,212,0.08)"/>
+        <path d="M29 6 V32 M10 19 H48" stroke="var(--border-strong)" stroke-width="0.9" stroke-dasharray="2 2"/>
+        <line class="anim-scan" x1="12" y1="19" x2="46" y2="19" stroke="var(--accent-bright)" stroke-width="1.8"/>
+        <rect x="58" y="9" width="42" height="20" rx="4" stroke="var(--accent-2)" stroke-width="1.3" stroke-dasharray="3 2" fill="rgba(99,102,241,0.08)"/>
+        <circle class="anim-pulse" cx="79" cy="19" r="3.2" fill="var(--accent-bright)"/>
       </svg>`
     },
     "qos-routing": {
@@ -953,10 +951,15 @@ document.querySelectorAll(".copy-email-btn").forEach((btn) => {
   });
 });
 
-printBtn.addEventListener("click", () => window.print());
+function openResumeForLang() {
+  const cvFile = currentLang === "tr" ? "cv-tr.html" : "cv-en.html";
+  window.open(cvFile, "_blank", "noopener,noreferrer");
+}
+
+printBtn.addEventListener("click", openResumeForLang);
 const navCvBtn = document.getElementById("navCvBtn");
 if (navCvBtn) {
-  navCvBtn.addEventListener("click", () => window.print());
+  navCvBtn.addEventListener("click", openResumeForLang);
 }
 
 /* Scroll Progress Bar & Navbar Scroll-Spy */
@@ -994,7 +997,7 @@ document.querySelectorAll(".sim-pause-btn").forEach((btn) => {
   });
 });
 
-/* 1) Kabin360 VTON Simulation: Clothing Hanger + Pose Landmarks + Fit Heatmap */
+/* 1) Kabin360 VTON Simulation: High-DPI 3D Anatomical Mesh + SegFormer Semantic Segmentation + Fit Heatmap */
 (function initVtonSim() {
   const canvas = document.getElementById("canvasVton");
   if (!canvas) return;
@@ -1018,138 +1021,277 @@ document.querySelectorAll(".sim-pause-btn").forEach((btn) => {
   canvas.addEventListener("mouseleave", () => { hover.x = -1; hover.y = -1; });
 
   const sizeConfig = {
-    S: { scale: 0.9, color: "#f472b6", glow: "rgba(244, 114, 182, 0.25)", label: "FIT: SNUG (S) · 88%" },
-    M: { scale: 1.0, color: "#22d3ee", glow: "rgba(34, 211, 238, 0.24)", label: "FIT: OPTIMAL (M) · 96%" },
-    L: { scale: 1.12, color: "#818cf8", glow: "rgba(129, 140, 248, 0.25)", label: "FIT: RELAXED (L) · 91%" }
+    S: {
+      scale: 0.92,
+      primary: "#fb7185",
+      secondary: "#f59e0b",
+      maskFill: "rgba(251, 113, 133, 0.16)",
+      heatCore: "rgba(244, 63, 94, 0.42)",
+      heatMid: "rgba(245, 158, 11, 0.22)",
+      label: "SIZE S · TENSION +1.4cm · FIT 86%",
+      chestConf: "0.94",
+      zoneNote: "SNUG AT SHOULDERS"
+    },
+    M: {
+      scale: 1.0,
+      primary: "#22d3ee",
+      secondary: "#34d399",
+      maskFill: "rgba(34, 211, 238, 0.15)",
+      heatCore: "rgba(16, 185, 129, 0.36)",
+      heatMid: "rgba(34, 211, 238, 0.22)",
+      label: "SIZE M · OPTIMAL DRAPE · FIT 97%",
+      chestConf: "0.98",
+      zoneNote: "IDEAL ANSUR II MATCH"
+    },
+    L: {
+      scale: 1.09,
+      primary: "#818cf8",
+      secondary: "#38bdf8",
+      maskFill: "rgba(129, 140, 248, 0.16)",
+      heatCore: "rgba(99, 102, 241, 0.36)",
+      heatMid: "rgba(56, 189, 248, 0.20)",
+      label: "SIZE L · RELAXED +2.6cm · FIT 92%",
+      chestConf: "0.96",
+      zoneNote: "LOOSE WAIST EASE"
+    }
   };
 
-  function draw() {
-    if (!simPaused.vton) t += 0.022;
-    const w = canvas.width, h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
+  // Ambient floating 3D point-cloud dust
+  const particles = Array.from({ length: 34 }, (_, i) => ({
+    x: ((i * 197) % 1060) + 30,
+    y: ((i * 131) % 720) + 40,
+    r: 1.4 + (i % 3) * 0.9,
+    speed: 0.25 + (i % 4) * 0.15
+  }));
 
-    // Dark futuristic studio grid
-    ctx.fillStyle = "#081020";
-    ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
-    ctx.lineWidth = 1;
-    for (let x = 28; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = 28; y < h; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  function traceTorsoPath(cx, cy, s, yaw) {
+    // Sculpted anatomical upper-body contour (neck -> collarbone -> deltoids -> tapered waist -> hip)
+    const neckW = 36;
+    const shW = 148 * s;
+    const chestW = 122 * s;
+    const waistW = 94 * s;
+    const hipW = 114 * s;
+    const shift = yaw * 16;
 
-    const cfg = sizeConfig[vtonSize];
-    const cx = w * 0.5 + (hover.x > 0 ? (hover.x - w * 0.5) * 0.04 : 0);
-
-    // Top wardrobe rail + animated swaying clothing hanger
-    ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(70, 58); ctx.lineTo(w - 70, 58); ctx.stroke();
-
-    const swing = Math.sin(t * 1.4) * 0.06;
-    ctx.save();
-    ctx.translate(cx, 58);
-    ctx.rotate(swing);
-    // Hanger hook & shoulders
-    ctx.strokeStyle = "#7dd3fc";
-    ctx.lineWidth = 2.4;
     ctx.beginPath();
-    ctx.arc(0, 8, 7, Math.PI * 1.1, Math.PI * 2.15);
-    ctx.lineTo(0, 22);
-    ctx.lineTo(-56 * cfg.scale, 46);
-    ctx.lineTo(56 * cfg.scale, 46);
+    // Neck top-left to collarbone
+    ctx.moveTo(cx - neckW + shift * 0.3, cy - 205);
+    ctx.bezierCurveTo(cx - neckW - 8, cy - 165, cx - shW * 0.65, cy - 155, cx - shW + shift * 0.4, cy - 135);
+    // Left deltoid & upper arm
+    ctx.bezierCurveTo(cx - shW - 36, cy - 110, cx - shW - 56, cy - 15, cx - shW - 46, cy + 75);
+    ctx.lineTo(cx - shW + 2, cy + 88);
+    // Left ribcage -> waist -> hip
+    ctx.bezierCurveTo(cx - chestW, cy - 35, cx - waistW, cy + 55, cx - hipW - shift * 0.3, cy + 195);
+    // Bottom hem curve (3D perspective)
+    ctx.bezierCurveTo(cx - hipW * 0.45, cy + 218, cx + hipW * 0.45, cy + 218, cx + hipW - shift * 0.3, cy + 195);
+    // Right hip -> waist -> ribcage
+    ctx.bezierCurveTo(cx + waistW, cy + 55, cx + chestW, cy - 35, cx + shW - 2, cy + 88);
+    ctx.lineTo(cx + shW + 46, cy + 75);
+    // Right upper arm & deltoid
+    ctx.bezierCurveTo(cx + shW + 56, cy - 15, cx + shW + 36, cy - 110, cx + shW + shift * 0.4, cy - 135);
+    // Right collarbone -> neck
+    ctx.bezierCurveTo(cx + shW * 0.65, cy - 155, cx + neckW + 8, cy - 165, cx + neckW + shift * 0.3, cy - 205);
+    // Neck collar curve
+    ctx.bezierCurveTo(cx + 18, cy - 188, cx - 18, cy - 188, cx - neckW + shift * 0.3, cy - 205);
     ctx.closePath();
-    ctx.stroke();
-    ctx.restore();
+  }
 
-    // Subtle 360° turntable ellipse at bottom
-    ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.ellipse(cx, 355, 118, 22, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    const orbitX = cx + Math.cos(t * 1.1) * 118;
-    const orbitY = 355 + Math.sin(t * 1.1) * 22;
-    ctx.fillStyle = "#38bdf8";
-    ctx.beginPath(); ctx.arc(orbitX, orbitY, 4, 0, Math.PI * 2); ctx.fill();
-
-    // Futuristic garment silhouette (SegFormer mask + ANSUR scaling)
-    const drop = Math.sin(t * 0.9) * 5;
-    const gx = cx;
-    const gy = 114 + drop;
-    const sw = 68 * cfg.scale;
-    const bw = 54 * cfg.scale;
-
+  function drawBBox(x, y, bw, bh, color, tag, conf, active) {
     ctx.save();
+    ctx.strokeStyle = active ? "#ffffff" : color;
+    ctx.lineWidth = active ? 2.4 : 1.7;
+    ctx.fillStyle = active ? color + "28" : color + "12";
     ctx.beginPath();
-    ctx.moveTo(gx - 22, gy);
-    ctx.quadraticCurveTo(gx, gy + 16, gx + 22, gy);
-    ctx.lineTo(gx + sw, gy + 18);
-    ctx.lineTo(gx + sw + 28, gy + 74);
-    ctx.lineTo(gx + sw - 4, gy + 88);
-    ctx.lineTo(gx + bw, gy + 58);
-    ctx.lineTo(gx + bw + 6, gy + 204);
-    ctx.lineTo(gx - bw - 6, gy + 204);
-    ctx.lineTo(gx - bw, gy + 58);
-    ctx.lineTo(gx - sw + 4, gy + 88);
-    ctx.lineTo(gx - sw - 28, gy + 74);
-    ctx.lineTo(gx - sw, gy + 18);
-    ctx.closePath();
-    ctx.fillStyle = cfg.glow;
+    ctx.roundRect(x, y, bw, bh, 8);
     ctx.fill();
-    ctx.strokeStyle = cfg.color;
-    ctx.lineWidth = 2.2;
     ctx.stroke();
-    ctx.restore();
 
-    // Fit Heatmap soft glowing zones (chest & waist)
-    const heatGrad = ctx.createRadialGradient(gx, gy + 85, 8, gx, gy + 85, 75 * cfg.scale);
-    heatGrad.addColorStop(0, cfg.color + "55");
-    heatGrad.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = heatGrad;
-    ctx.beginPath(); ctx.arc(gx, gy + 85, 75 * cfg.scale, 0, Math.PI * 2); ctx.fill();
-
-    // Animated SegFormer laser scanline
-    const scanY = gy + ((Math.sin(t * 1.8) + 1) * 0.5) * 200;
-    const scanGrad = ctx.createLinearGradient(gx - 120, scanY, gx + 120, scanY);
-    scanGrad.addColorStop(0, "rgba(34,211,238,0)");
-    scanGrad.addColorStop(0.5, "rgba(34,211,238,0.95)");
-    scanGrad.addColorStop(1, "rgba(34,211,238,0)");
-    ctx.strokeStyle = scanGrad;
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(gx - 120, scanY); ctx.lineTo(gx + 120, scanY); ctx.stroke();
-
-    // MediaPipe pose skeleton landmarks
-    const joints = [
-      [gx - sw * 0.78, gy + 22], [gx + sw * 0.78, gy + 22],
-      [gx - bw * 0.72, gy + 135], [gx + bw * 0.72, gy + 135],
-      [gx, gy + 65]
-    ];
-    ctx.strokeStyle = "rgba(125, 211, 252, 0.45)";
-    ctx.setLineDash([4, 4]);
+    // Precision corner brackets
+    const c = 12;
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.moveTo(joints[0][0], joints[0][1]); ctx.lineTo(joints[1][0], joints[1][1]);
-    ctx.lineTo(joints[3][0], joints[3][1]); ctx.lineTo(joints[2][0], joints[2][1]);
-    ctx.closePath(); ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.moveTo(x, y + c); ctx.lineTo(x, y); ctx.lineTo(x + c, y);
+    ctx.moveTo(x + bw - c, y); ctx.lineTo(x + bw, y); ctx.lineTo(x + bw, y + c);
+    ctx.moveTo(x, y + bh - c); ctx.lineTo(x, y + bh); ctx.lineTo(x + c, y + bh);
+    ctx.moveTo(x + bw - c, y + bh); ctx.lineTo(x + bw, y + bh); ctx.lineTo(x + bw, y + bh - c);
+    ctx.stroke();
 
-    joints.forEach(([jx, jy], idx) => {
-      const pulse = 4 + Math.sin(t * 3 + idx) * 1.4;
-      ctx.fillStyle = "#e0f2fe";
-      ctx.beginPath(); ctx.arc(jx, jy, pulse, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = cfg.color;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(jx, jy, pulse + 4, 0, Math.PI * 2); ctx.stroke();
+    // SegFormer confidence pill (GeoSim-inspired razor-sharp label)
+    const labelText = `${tag} ${conf}`;
+    ctx.font = "600 18px 'JetBrains Mono', monospace";
+    const tw = ctx.measureText(labelText).width;
+    const pillW = tw + 22;
+    const pillH = 30;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x, y - pillH - 6, pillW, pillH, 6);
+    ctx.fill();
+    ctx.fillStyle = "#040b16";
+    ctx.fillText(labelText, x + 11, y - 14);
+    ctx.restore();
+  }
+
+  function draw() {
+    if (!simPaused.vton) t += 0.018;
+    const w = canvas.width, h = canvas.height;
+    const cfg = sizeConfig[vtonSize];
+
+    // Deep obsidian-navy radial studio backdrop
+    const bg = ctx.createRadialGradient(w * 0.5, h * 0.45, 40, w * 0.5, h * 0.5, w * 0.65);
+    bg.addColorStop(0, "#101e38");
+    bg.addColorStop(0.6, "#091224");
+    bg.addColorStop(1, "#050a16");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle precision CV coordinate grid
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.065)";
+    ctx.lineWidth = 1;
+    for (let x = 40; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 40; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    // Floating 3D depth particles
+    particles.forEach((p) => {
+      const py = (p.y - t * 18 * p.speed + h) % h;
+      ctx.fillStyle = "rgba(125, 211, 252, 0.25)";
+      ctx.beginPath(); ctx.arc(p.x, py, p.r, 0, Math.PI * 2); ctx.fill();
     });
 
-    // Live telemetry pill
-    ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
-    ctx.strokeStyle = cfg.color;
-    ctx.lineWidth = 1;
+    const yaw = hover.x > 0 ? ((hover.x / w) - 0.5) * 1.4 : Math.sin(t * 0.7) * 0.45;
+    const cx = w * 0.5 + yaw * 14;
+    const cy = h * 0.47;
+
+    // 360° Orbital Turntable Ring (3D depth rings)
+    ctx.save();
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy + 235, 225, 36, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = "rgba(99, 102, 241, 0.22)";
+    ctx.setLineDash([8, 8]);
+    ctx.beginPath(); ctx.ellipse(cx, cy + 235, 265, 44, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    const ox = cx + Math.cos(t * 1.1) * 225;
+    const oy = cy + 235 + Math.sin(t * 1.1) * 36;
+    ctx.fillStyle = cfg.primary;
+    ctx.shadowColor = cfg.primary;
+    ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.arc(ox, oy, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.restore();
+
+    // Sculpted 3D Anatomical Torso Silhouette + Studio Rim Lighting + Fit Heatmap
+    ctx.save();
+    traceTorsoPath(cx, cy, cfg.scale, yaw);
+    const bodyGrad = ctx.createLinearGradient(cx - 190, cy - 160, cx + 190, cy + 200);
+    bodyGrad.addColorStop(0, "rgba(125, 211, 252, 0.24)");
+    bodyGrad.addColorStop(0.5, cfg.maskFill);
+    bodyGrad.addColorStop(1, "rgba(99, 102, 241, 0.24)");
+    ctx.fillStyle = bodyGrad;
+    ctx.fill();
+
+    // Clip inside sculpted torso to draw 3D latitude/longitude mesh ribs & Fit Heatmap
+    ctx.clip();
+
+    // Thermal Fit Heatmap bloom (chest & shoulder tension map)
+    const hm1 = ctx.createRadialGradient(cx, cy - 40, 12, cx, cy - 40, 175 * cfg.scale);
+    hm1.addColorStop(0, cfg.heatCore);
+    hm1.addColorStop(0.55, cfg.heatMid);
+    hm1.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = hm1;
+    ctx.fillRect(cx - 260, cy - 240, 520, 480);
+
+    // 3D Latitude contour ribs (curving in 3D perspective)
+    ctx.strokeStyle = "rgba(186, 230, 253, 0.22)";
+    ctx.lineWidth = 1.3;
+    for (let ry = -165; ry <= 190; ry += 26) {
+      ctx.beginPath();
+      ctx.moveTo(cx - 220, cy + ry);
+      ctx.quadraticCurveTo(cx + yaw * 24, cy + ry + 20, cx + 220, cy + ry);
+      ctx.stroke();
+    }
+    // 3D Longitude wireframe meridians
+    for (let rx = -140; rx <= 140; rx += 35) {
+      ctx.beginPath();
+      ctx.moveTo(cx + rx * 0.7 + yaw * 14, cy - 210);
+      ctx.quadraticCurveTo(cx + rx + yaw * 26, cy, cx + rx * 0.8 - yaw * 10, cy + 220);
+      ctx.stroke();
+    }
+
+    // Smooth volumetric SegFormer scan plane sweeping vertically
+    const scanY = cy - 195 + ((Math.sin(t * 1.35) + 1) * 0.5) * 400;
+    const beam = ctx.createLinearGradient(cx, scanY - 42, cx, scanY + 12);
+    beam.addColorStop(0, "rgba(34, 211, 238, 0)");
+    beam.addColorStop(0.85, cfg.primary + "55");
+    beam.addColorStop(1, "#ffffff");
+    ctx.fillStyle = beam;
+    ctx.fillRect(cx - 240, scanY - 42, 480, 54);
+    ctx.restore();
+
+    // Outer neon rim contour
+    ctx.save();
+    traceTorsoPath(cx, cy, cfg.scale, yaw);
+    ctx.strokeStyle = cfg.primary;
+    ctx.lineWidth = 2.8;
+    ctx.shadowColor = cfg.primary;
+    ctx.shadowBlur = 16;
+    ctx.stroke();
+    ctx.restore();
+
+    // Multi-Class SegFormer Semantic Segmentation Bounding Boxes (GeoSim-level sharpness!)
+    const boxes = [
+      { x: cx - 155 * cfg.scale, y: cy - 150, bw: 310 * cfg.scale, bh: 155, color: cfg.primary, tag: "upper_garment", conf: cfg.chestConf },
+      { x: cx - 108 * cfg.scale, y: cy + 20,  bw: 216 * cfg.scale, bh: 168, color: cfg.secondary, tag: "waist_drape", conf: "0.95" },
+      { x: cx - 205 * cfg.scale, y: cy - 108, bw: 74,              bh: 175, color: "#a78bfa", tag: "sleeve_L", conf: "0.93" }
+    ];
+
+    let activeZone = null;
+    boxes.forEach((b) => {
+      const isOver = hover.x >= b.x && hover.x <= b.x + b.bw && hover.y >= b.y && hover.y <= b.y + b.bh;
+      if (isOver) activeZone = b;
+      drawBBox(b.x, b.y, b.bw, b.bh, b.color, b.tag, b.conf, isOver);
+    });
+
+    // MediaPipe Pose Keypoints (Clean subtle vector joints)
+    const joints = [
+      [cx - 122 * cfg.scale, cy - 124], [cx + 122 * cfg.scale, cy - 124],
+      [cx, cy - 132], [cx, cy - 18],
+      [cx - 88 * cfg.scale, cy + 148], [cx + 88 * cfg.scale, cy + 148]
+    ];
+    ctx.strokeStyle = "rgba(224, 242, 254, 0.42)";
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([6, 6]);
     ctx.beginPath();
-    ctx.roundRect(18, 336, 198, 28, 8);
+    ctx.moveTo(joints[0][0], joints[0][1]); ctx.lineTo(joints[1][0], joints[1][1]);
+    ctx.lineTo(joints[5][0], joints[5][1]); ctx.lineTo(joints[4][0], joints[4][1]);
+    ctx.closePath();
+    ctx.moveTo(joints[2][0], joints[2][1]); ctx.lineTo(joints[3][0], joints[3][1]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    joints.forEach(([jx, jy], i) => {
+      const pr = 6 + Math.sin(t * 2.8 + i) * 1.8;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(jx, jy, pr, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = cfg.primary;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(jx, jy, pr + 6, 0, Math.PI * 2); ctx.stroke();
+    });
+
+    // Bottom-left crisp HUD diagnostic readout
+    const diagText = activeZone
+      ? `INSPECT: ${activeZone.tag.toUpperCase()} (${activeZone.conf}) · ${cfg.zoneNote}`
+      : cfg.label;
+    ctx.font = "500 20px 'JetBrains Mono', monospace";
+    const dtw = ctx.measureText(diagText).width;
+    ctx.fillStyle = "rgba(6, 13, 28, 0.88)";
+    ctx.strokeStyle = cfg.primary;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.roundRect(30, h - 102, dtw + 40, 48, 12);
     ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#e2e8f0";
-    ctx.font = "11px 'JetBrains Mono', monospace";
-    ctx.fillText(cfg.label, 30, 354);
+    ctx.fillStyle = "#f1f5f9";
+    ctx.fillText(diagText, 50, h - 71);
 
     requestAnimationFrame(draw);
   }

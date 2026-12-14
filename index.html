@@ -8,7 +8,13 @@
   <meta property="og:title" content="Zekiye Ilman — Computer Engineering Portfolio" />
   <meta property="og:description" content="AI, Computer Vision, Cloud-Native Systems, Network Optimization & Embedded Systems. Seeking 7+1 Industry Placement." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Ctext x='13' y='44' font-family='sans-serif' font-weight='700' font-size='34' fill='%230c1729'%3Ezi%3C/text%3E%3Ccircle cx='49' cy='40' r='4.5' fill='%2306b6d4'/%3E%3C/svg%3E" />
+  <meta property="og:url" content="https://zekiyeilman.github.io/" />
+  <meta property="og:image" content="https://zekiyeilman.github.io/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://zekiyeilman.github.io/og-preview.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='50%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='32,6 58,32 32,58 6,32' fill='url(%23g)'/%3E%3Cpolygon points='32,16 48,32 32,48 16,32' fill='%23ffffff' fill-opacity='0.3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Exo+2:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -24,7 +30,6 @@
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Zekiye Ilman Home">
-        <span class="brand-monogram" aria-hidden="true">zi<span class="brand-dot">.</span></span>
         <span class="brand-text">Zekiye Ilman</span>
       </a>
 
@@ -208,13 +213,13 @@
               </div>
               <button type="button" class="sim-pause-btn" data-pause-canvas="vton" data-i18n="sim.pause">Pause</button>
             </div>
-            <canvas id="canvasVton" width="560" height="440" aria-label="Interactive Kabin360 VTON Hanger and Segmentation Simulation"></canvas>
+            <canvas id="canvasVton" width="1120" height="820" aria-label="Interactive Kabin360 VTON 3D Body Mesh and SegFormer Segmentation Simulation"></canvas>
             <div class="sim-badge-float">
               <span class="sim-dot"></span>
-              <span data-i18n="showcase.vtonBadge">simulated garment fit &amp; segmentation</span>
+              <span data-i18n="showcase.vtonBadge">SegFormer semantic segmentation &amp; fit heatmap</span>
             </div>
             <p class="sim-caption" data-i18n="showcase.vtonCaption">
-              Garments glide off the hanger onto pose landmarks with real-time segmentation &amp; fit heatmap. Switch S / M / L or hover to inspect.
+              3D anatomical mesh, multi-class SegFormer masks, and real-time Fit Heatmap tension zones. Switch S / M / L or hover over regions to inspect.
             </p>
           </div>
 
