@@ -36,9 +36,13 @@
       </nav>
 
       <div class="nav-actions">
-        <div class="lang-switch" role="group" aria-label="Language switch">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="tr">TR</button>
+        <div class="lang-switch" role="group" aria-label="Language switch (TR / EN)" title="Switch Language (TR / EN)">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"></path>
+          </svg>
+          <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
         </div>
         <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -154,7 +158,7 @@
               <span class="metric-label" data-i18n="metrics.network">Node QoS Topologies</span>
             </div>
             <div class="metric-box">
-              <span class="metric-num">120h</span>
+              <span class="metric-num" data-i18n="metrics.cyberNum">120h</span>
               <span class="metric-label" data-i18n="metrics.cyber">Siber Vatan Certified</span>
             </div>
           </div>
@@ -266,11 +270,11 @@
           <div class="timeline reveal">
             <article class="timeline-item">
               <div class="timeline-meta">
-                <span class="timeline-date">2023 – 2027 (Expected)</span>
+                <span class="timeline-date" data-i18n="exp.eduDate">2023 – 2027 (Expected)</span>
                 <span class="timeline-badge" data-i18n="exp.badgeEdu">Education</span>
               </div>
               <h3 data-i18n="exp.eduTitle">B.Sc. in Computer Engineering</h3>
-              <p class="timeline-org">Bartın University · Bartın, Türkiye</p>
+              <p class="timeline-org" data-i18n="exp.eduOrg">Bartın University · Bartın, Türkiye</p>
               <p class="timeline-desc" data-i18n="exp.eduDesc">
                 Building a strong foundation across algorithms, software architecture, artificial intelligence, cloud computing, network optimization, and embedded systems. Preparing for a 7+1 industry placement (one-semester workplace-based engineering training).
               </p>
@@ -294,7 +298,7 @@
                 <span class="timeline-badge accent" data-i18n="exp.badgeCaptain">Team Captain</span>
               </div>
               <h3 data-i18n="exp.teknoTitle">Team Captain — DeepCare Team</h3>
-              <p class="timeline-org">TEKNOFEST AI in Healthcare</p>
+              <p class="timeline-org" data-i18n="exp.teknoOrg">TEKNOFEST AI in Healthcare</p>
               <p class="timeline-desc" data-i18n="exp.teknoDesc">
                 Led the DeepCare Team for the TEKNOFEST Artificial Intelligence in Healthcare competition, coordinating AI model development, architecture decisions, and project delivery.
               </p>
@@ -306,7 +310,7 @@
                 <span class="timeline-badge" data-i18n="exp.badgeCyber">Cybersecurity</span>
               </div>
               <h3 data-i18n="exp.siberTitle">Cybersecurity Trainee — Siber Vatan Program</h3>
-              <p class="timeline-org">Siber Vatan / BAKKA · 120 Hours</p>
+              <p class="timeline-org" data-i18n="exp.siberOrg">Siber Vatan / BAKKA · 120 Hours</p>
               <p class="timeline-desc" data-i18n="exp.siberDesc">
                 Completed intensive hands-on cybersecurity training covering penetration testing, malware analysis, reverse engineering, and practical security analysis.
               </p>
@@ -325,7 +329,7 @@
                   <h3 data-i18n="certs.c1Title">Siber Vatan (Cyber Homeland) Training Program</h3>
                   <span class="cert-year">2025</span>
                 </div>
-                <p class="cert-org">Siber Vatan / BAKKA · 120 Hours</p>
+                <p class="cert-org" data-i18n="exp.siberOrg">Siber Vatan / BAKKA · 120 Hours</p>
                 <a href="https://drdogrulama.sanayi.gov.tr/tr/verify/52203285862155" target="_blank" rel="noopener noreferrer" class="cert-verify">
                   <span data-i18n="certs.verify">Verify Credential (ID: 52203285862155)</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -339,7 +343,7 @@
                   <h3 data-i18n="certs.c2Title">Erasmus+ English Proficiency Certificate</h3>
                   <span class="cert-year">2025</span>
                 </div>
-                <p class="cert-org">B2 Level · Score: 78.00</p>
+                <p class="cert-org" data-i18n="certs.c2Org">B2 Level · Score: 78.00</p>
               </div>
             </div>
 
@@ -438,7 +442,7 @@
 
           <div class="contact-details">
             <div class="contact-item">
-              <span class="contact-label">Email</span>
+              <span class="contact-label" data-i18n="contact.emailLabel">Email</span>
               <a href="mailto:zekiyeilman004@gmail.com">zekiyeilman004@gmail.com</a>
             </div>
             <div class="contact-item">

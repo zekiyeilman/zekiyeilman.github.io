@@ -4,6 +4,7 @@
 
 const i18n = {
   en: {
+    "meta.title": "Zekiye İlman — Computer Engineering Portfolio",
     "nav.focus": "Focus",
     "nav.projects": "Projects",
     "nav.experience": "Experience",
@@ -25,6 +26,7 @@ const i18n = {
     "metrics.projects": "Shipped Projects",
     "metrics.ml": "ML Records · 0.86 Recall",
     "metrics.network": "Node QoS Topologies",
+    "metrics.cyberNum": "120h",
     "metrics.cyber": "Siber Vatan Certified",
     "focus.eyebrow": "01 / Engineering Domains",
     "focus.title": "Core Areas of Focus",
@@ -53,7 +55,9 @@ const i18n = {
     "exp.eyebrow": "03 / Background & Credentials",
     "exp.title": "Experience, Education & Certifications",
     "exp.badgeEdu": "Education",
+    "exp.eduDate": "2023 – 2027 (Expected)",
     "exp.eduTitle": "B.Sc. in Computer Engineering",
+    "exp.eduOrg": "Bartın University · Bartın, Türkiye",
     "exp.eduDesc":
       "Building a strong foundation across algorithms, software architecture, artificial intelligence, cloud computing, network optimization, and embedded systems. Preparing for a 7+1 industry placement (one-semester workplace-based engineering training).",
     "exp.clubDate": "Dec 2024 – Present",
@@ -64,16 +68,19 @@ const i18n = {
       "Co-founded the student AI & Data Science community on campus; coordinate technical workshops, peer learning initiatives, and collaborative student engineering projects.",
     "exp.badgeCaptain": "Team Captain",
     "exp.teknoTitle": "Team Captain — DeepCare Team",
+    "exp.teknoOrg": "TEKNOFEST AI in Healthcare",
     "exp.teknoDesc":
       "Led the DeepCare Team for the TEKNOFEST Artificial Intelligence in Healthcare competition, coordinating AI model development, architecture decisions, and project delivery.",
     "exp.siberDate": "Dec 2024 – Oct 2025",
     "exp.badgeCyber": "Cybersecurity",
     "exp.siberTitle": "Cybersecurity Trainee — Siber Vatan Program",
+    "exp.siberOrg": "Siber Vatan / BAKKA · 120 Hours",
     "exp.siberDesc":
       "Completed intensive hands-on cybersecurity training covering penetration testing, malware analysis, reverse engineering, and practical security analysis.",
     "certs.kicker": "Verified Certifications",
     "certs.c1Title": "Siber Vatan (Cyber Homeland) Training Program",
     "certs.c2Title": "Erasmus+ English Proficiency Certificate",
+    "certs.c2Org": "B2 Level · Score: 78.00",
     "certs.verify": "Verify Credential (ID: 52203285862155)",
     "langs.kicker": "Languages",
     "langs.tr": "Turkish",
@@ -94,6 +101,7 @@ const i18n = {
     "contact.emailBtn": "Send an Email",
     "contact.copyBtn": "Copy Email Address",
     "contact.printBtn": "Print / Save PDF",
+    "contact.emailLabel": "Email",
     "contact.phoneLabel": "Phone",
     "contact.locLabel": "Location",
     "footer.rights": "Built with precision & clean engineering.",
@@ -105,6 +113,7 @@ const i18n = {
     "toast.copied": "Email copied to clipboard: zekiyeilman004@gmail.com"
   },
   tr: {
+    "meta.title": "Zekiye İlman — Bilgisayar Mühendisliği Portfolyosu",
     "nav.focus": "Uzmanlık",
     "nav.projects": "Projeler",
     "nav.experience": "Deneyim",
@@ -126,6 +135,7 @@ const i18n = {
     "metrics.projects": "Tamamlanan Proje",
     "metrics.ml": "ML Kaydı · 0.86 Recall",
     "metrics.network": "Düğümlü QoS Ağ Analizi",
+    "metrics.cyberNum": "120s",
     "metrics.cyber": "Siber Vatan Sertifikalı",
     "focus.eyebrow": "01 / Mühendislik Alanları",
     "focus.title": "Odaklandığım Alanlar",
@@ -154,7 +164,9 @@ const i18n = {
     "exp.eyebrow": "03 / Özgeçmiş & Yetkinlikler",
     "exp.title": "Deneyim, Eğitim ve Sertifikalar",
     "exp.badgeEdu": "Eğitim",
+    "exp.eduDate": "2023 – 2027 (Beklenen)",
     "exp.eduTitle": "Bilgisayar Mühendisliği (Lisans)",
+    "exp.eduOrg": "Bartın Üniversitesi · Bartın, Türkiye",
     "exp.eduDesc":
       "Algoritmalar, yazılım mimarisi, yapay zeka, bulut bilişim, ağ optimizasyonu ve gömülü sistemler alanlarında güçlü mühendislik temeli. Bir dönemlik 7+1 işletmede mesleki eğitim sürecine hazırlanıyorum.",
     "exp.clubDate": "Ara 2024 – Devam ediyor",
@@ -165,16 +177,19 @@ const i18n = {
       "Kampüste yapay zeka ve veri bilimi topluluğunun kuruluşunda yer aldım; teknik atölyeler, akran öğrenme oturumları ve öğrenci proje ekiplerinin organizasyonunu yürütüyorum.",
     "exp.badgeCaptain": "Takım Kaptanı",
     "exp.teknoTitle": "Takım Kaptanı — DeepCare Takımı",
+    "exp.teknoOrg": "TEKNOFEST Sağlıkta Yapay Zeka",
     "exp.teknoDesc":
       "TEKNOFEST Sağlıkta Yapay Zeka yarışmasında DeepCare Takımı'na liderlik ederek yapay zeka model geliştirme, sistem tasarımı ve ekip koordinasyon süreçlerini yönettim.",
     "exp.siberDate": "Ara 2024 – Eki 2025",
     "exp.badgeCyber": "Siber Güvenlik",
     "exp.siberTitle": "Siber Güvenlik Kursiyeri — Siber Vatan Programı",
+    "exp.siberOrg": "Siber Vatan / BAKKA · 120 Saat",
     "exp.siberDesc":
       "Sızma testi, zararlı yazılım analizi, tersine mühendislik ve güvenlik analizi alanlarında uygulamalı 120 saatlik kapsamlı eğitim programını tamamladım.",
     "certs.kicker": "Doğrulanmış Sertifikalar",
     "certs.c1Title": "Türkiye Siber Vatan Eğitim Programı",
     "certs.c2Title": "Erasmus+ İngilizce Yeterlilik Belgesi",
+    "certs.c2Org": "B2 Seviyesi · Puan: 78.00",
     "certs.verify": "Belgeyi Doğrula (No: 52203285862155)",
     "langs.kicker": "Yabancı Diller",
     "langs.tr": "Türkçe",
@@ -195,6 +210,7 @@ const i18n = {
     "contact.emailBtn": "E-posta Gönder",
     "contact.copyBtn": "E-postayı Kopyala",
     "contact.printBtn": "Yazdır / PDF Kaydet",
+    "contact.emailLabel": "E-posta",
     "contact.phoneLabel": "Telefon",
     "contact.locLabel": "Konum",
     "footer.rights": "Mühendislik hassasiyetiyle tasarlandı.",
@@ -520,7 +536,8 @@ const projects = [
   }
 ];
 
-let currentLang = localStorage.getItem("zi_lang") || "en";
+const urlLang = new URLSearchParams(window.location.search).get("lang");
+let currentLang = urlLang === "tr" || urlLang === "en" ? urlLang : localStorage.getItem("zi_lang") || "en";
 let currentFilter = "all";
 let activeModalProjectId = null;
 let lastFocusedElement = null;
@@ -567,10 +584,15 @@ function applyLanguage(lang) {
   document.documentElement.lang = lang;
 
   langButtons.forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.lang === lang);
+    const isActive = btn.dataset.lang === lang;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
   });
 
   const dict = i18n[lang];
+  if (dict["meta.title"]) {
+    document.title = dict["meta.title"];
+  }
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) {
