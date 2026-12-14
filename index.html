@@ -172,8 +172,8 @@
               <span class="metric-label" data-i18n="metrics.ml">ML Records · 0.86 Recall</span>
             </div>
             <div class="metric-box">
-              <span class="metric-num">250</span>
-              <span class="metric-label" data-i18n="metrics.network">Node QoS Topologies</span>
+              <span class="metric-num">360°</span>
+              <span class="metric-label" data-i18n="metrics.vton">Size-Aware 3D VTON</span>
             </div>
             <div class="metric-box">
               <span class="metric-num" data-i18n="metrics.cyberNum">120h</span>
@@ -202,17 +202,12 @@
           </p>
         </div>
 
-        <!-- Case Study 1: Kabin360 VTON (Dark Futuristic 3D Heatmap Canvas + Sliding Garment Rack Selector) -->
+        <!-- Case Study 1: Kabin360 VTON (Visual Hanging Garment Rail + Dark 3D Glowing SegFormer Heatmap) -->
         <article class="case-split reveal">
-          <div class="case-visual">
-            <div class="sim-controls">
-              <div class="sim-size-pills" role="group" aria-label="Garment category selector">
-                <button type="button" class="size-pill active" data-vton-type="tshirt" data-i18n="vton.tshirt">T-Shirt</button>
-                <button type="button" class="size-pill" data-vton-type="jacket" data-i18n="vton.jacket">Jacket</button>
-                <button type="button" class="size-pill" data-vton-type="skirt" data-i18n="vton.skirt">Skirt</button>
-                <button type="button" class="size-pill" data-vton-type="dress" data-i18n="vton.dress">Dress</button>
-              </div>
-              <div class="sim-right-controls">
+          <div class="case-visual vton-hybrid">
+            <!-- Visual Hanging Garment Rail Selector (Click any hanging garment!) -->
+            <div class="dark-rail-wrap">
+              <div class="dark-rail-top">
                 <div class="sim-size-pills" role="group" aria-label="Try-on size selector">
                   <button type="button" class="size-pill" data-vton-size="S">S</button>
                   <button type="button" class="size-pill active" data-vton-size="M">M</button>
@@ -220,14 +215,38 @@
                 </div>
                 <button type="button" class="sim-pause-btn" data-pause-canvas="vton" data-i18n="sim.pause">Pause</button>
               </div>
+              <div class="dark-rail-bar" aria-hidden="true"></div>
+              <div class="dark-rail-items" id="darkRailItems" role="group" aria-label="Select garment from hanging rack">
+                <button type="button" class="dark-rail-btn active" data-vton-type="jacket" aria-label="Blazer">
+                  <span class="dark-hook" aria-hidden="true"></span>
+                  <img src="assets/garments/blazer.png" alt="Blazer" />
+                </button>
+                <button type="button" class="dark-rail-btn" data-vton-type="tshirt" aria-label="Tech Jacket">
+                  <span class="dark-hook" aria-hidden="true"></span>
+                  <img src="assets/garments/tech_jacket.png" alt="Tech Jacket" />
+                </button>
+                <button type="button" class="dark-rail-btn" data-vton-type="knit" aria-label="Knit Sweater">
+                  <span class="dark-hook" aria-hidden="true"></span>
+                  <img src="assets/garments/knit_sweater.png" alt="Knit Sweater" />
+                </button>
+                <button type="button" class="dark-rail-btn" data-vton-type="trench" aria-label="Trench Coat">
+                  <span class="dark-hook" aria-hidden="true"></span>
+                  <img src="assets/garments/trench_coat.png" alt="Trench Coat" />
+                </button>
+                <button type="button" class="dark-rail-btn" data-vton-type="dress" aria-label="Midi Dress">
+                  <span class="dark-hook" aria-hidden="true"></span>
+                  <img src="assets/garments/emerald_dress.png" alt="Midi Dress" />
+                </button>
+              </div>
             </div>
-            <canvas id="canvasVton" width="1120" height="820" aria-label="Interactive Kabin360 3D Fit Heatmap and Garment Rack Simulation"></canvas>
+
+            <canvas id="canvasVton" width="1120" height="720" aria-label="Interactive Kabin360 3D Fit Heatmap Simulation"></canvas>
             <div class="sim-badge-float">
               <span class="sim-dot"></span>
               <span data-i18n="showcase.vtonBadge">SegFormer 3D mesh &amp; fit heatmap</span>
             </div>
             <p class="sim-caption" data-i18n="showcase.vtonCaption">
-              Pick T-Shirt, Jacket, Skirt, or Dress from the rack and switch S / M / L to inspect the live 3D SegFormer mesh &amp; thermal fit heatmap.
+              Click any garment hanging on the rack above and switch S / M / L to inspect its live 3D SegFormer mesh &amp; thermal fit heatmap.
             </p>
           </div>
 

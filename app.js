@@ -26,13 +26,9 @@ const i18n = {
     "sim.resume": "Resume",
     "showcase.contrib": "Technical contribution",
     "showcase.outcome": "Outcome",
-    "vton.tshirt": "T-Shirt",
-    "vton.jacket": "Jacket",
-    "vton.skirt": "Skirt",
-    "vton.dress": "Dress",
     "showcase.vtonBadge": "SegFormer 3D mesh & fit heatmap",
     "showcase.vtonCaption":
-      "Pick T-Shirt, Jacket, Skirt, or Dress from the rack and switch S / M / L to inspect the live 3D SegFormer mesh & thermal fit heatmap.",
+      "Click any garment hanging on the rack above and switch S / M / L to inspect its live 3D SegFormer mesh & thermal fit heatmap.",
     "showcase.vtonTitle": "Kabin360 — Size-Aware VTON",
     "showcase.vtonSub": "AI-powered 360° virtual try-on & 3D mannequin platform",
     "showcase.vtonIntro":
@@ -84,7 +80,7 @@ const i18n = {
     "dossier.englishVal": "Erasmus+ B2 (Score: 78.00)",
     "metrics.projects": "Shipped Projects",
     "metrics.ml": "ML Records · 0.86 Recall",
-    "metrics.network": "Node QoS Topologies",
+    "metrics.vton": "Size-Aware 3D VTON",
     "metrics.cyberNum": "120h",
     "metrics.cyber": "Siber Vatan Certified",
     "focus.eyebrow": "01 / Engineering Domains",
@@ -194,13 +190,9 @@ const i18n = {
     "sim.resume": "Devam et",
     "showcase.contrib": "Teknik katkım",
     "showcase.outcome": "Ortaya çıkan",
-    "vton.tshirt": "Tişört",
-    "vton.jacket": "Ceket",
-    "vton.skirt": "Etek",
-    "vton.dress": "Elbise",
     "showcase.vtonBadge": "SegFormer 3B ağ & termal ısı haritası",
     "showcase.vtonCaption":
-      "Üstten Tişört, Ceket, Etek veya Elbise seçip S / M / L bedenlerine göre canlı 3B SegFormer ağı ve darlık/bolluk ısı haritasını incele.",
+      "Üstteki askılıktan istediğin kıyafete tıkla ve S / M / L seçerek canlı 3B SegFormer ağı ile darlık/bolluk ısı haritasını incele.",
     "showcase.vtonTitle": "Kabin360 — Beden Duyarlı VTON",
     "showcase.vtonSub": "Yapay zeka destekli 360° sanal giydirme ve 3B manken platformu",
     "showcase.vtonIntro":
@@ -252,7 +244,7 @@ const i18n = {
     "dossier.englishVal": "Erasmus+ B2 (Puan: 78.00)",
     "metrics.projects": "Tamamlanan Proje",
     "metrics.ml": "ML Kaydı · 0.86 Recall",
-    "metrics.network": "Düğümlü QoS Ağ Analizi",
+    "metrics.vton": "Beden Duyarlı 3B VTON",
     "metrics.cyberNum": "120s",
     "metrics.cyber": "Siber Vatan Sertifikalı",
     "focus.eyebrow": "01 / Mühendislik Alanları",
@@ -1011,17 +1003,18 @@ document.querySelectorAll(".sim-pause-btn").forEach((btn) => {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
 
-  const types = ["tshirt", "jacket", "skirt", "dress"];
-  let activeType = "tshirt";
+  const types = ["jacket", "tshirt", "knit", "trench", "dress"];
+  let activeType = "jacket";
   let vtonSize = "M";
   let hover = { x: -1, y: -1 };
   let t = 0;
 
   const typeMeta = {
-    tshirt: { tag: "UPPER_TEE",    zoneA: "SHOULDER", zoneB: "WAIST",   confA: "0.98", confB: "0.96" },
-    jacket: { tag: "OUTER_JACKET", zoneA: "SHOULDER", zoneB: "SLEEVE",  confA: "0.97", confB: "0.95" },
-    skirt:  { tag: "LOWER_SKIRT",  zoneA: "WAIST",    zoneB: "HIP_HEM", confA: "0.97", confB: "0.94" },
-    dress:  { tag: "FULL_DRESS",   zoneA: "BODICE",   zoneB: "DRAPE",   confA: "0.98", confB: "0.95" }
+    jacket: { tag: "WOOL_BLAZER", zoneA: "SHOULDER", zoneB: "WAIST",   confA: "0.98", confB: "0.96", shape: "jacket" },
+    tshirt: { tag: "TECH_JACKET", zoneA: "SHOULDER", zoneB: "SLEEVE",  confA: "0.97", confB: "0.95", shape: "tshirt" },
+    knit:   { tag: "MERINO_KNIT", zoneA: "CHEST",    zoneB: "HEM",     confA: "0.98", confB: "0.95", shape: "tshirt" },
+    trench: { tag: "SAND_TRENCH", zoneA: "SHOULDER", zoneB: "BELT",    confA: "0.97", confB: "0.94", shape: "dress"  },
+    dress:  { tag: "MIDI_DRESS",  zoneA: "BODICE",   zoneB: "DRAPE",   confA: "0.98", confB: "0.96", shape: "dress"  }
   };
 
   const sizeConfig = {
@@ -1209,7 +1202,7 @@ document.querySelectorAll(".sim-pause-btn").forEach((btn) => {
 
     // 3D Sculpted Garment Mesh + Thermal Fit Heatmap
     ctx.save();
-    traceGarmentSilhouette(activeType, cx, cy, cfg.scale, yaw);
+    traceGarmentSilhouette(meta.shape || activeType, cx, cy, cfg.scale, yaw);
     const fillGrad = ctx.createLinearGradient(cx - 190, cy - 180, cx + 190, cy + 210);
     fillGrad.addColorStop(0, "rgba(125, 211, 252, 0.22)");
     fillGrad.addColorStop(0.5, cfg.primary + "22");
@@ -1255,7 +1248,7 @@ document.querySelectorAll(".sim-pause-btn").forEach((btn) => {
 
     // Glowing Neon Contour
     ctx.save();
-    traceGarmentSilhouette(activeType, cx, cy, cfg.scale, yaw);
+    traceGarmentSilhouette(meta.shape || activeType, cx, cy, cfg.scale, yaw);
     ctx.strokeStyle = cfg.primary;
     ctx.lineWidth = 2.6;
     ctx.shadowColor = cfg.primary;
