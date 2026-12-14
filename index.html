@@ -202,24 +202,81 @@
           </p>
         </div>
 
-        <!-- Case Study 1: Kabin360 VTON (Animated Hanger & Virtual Try-On Pipeline) -->
+        <!-- Case Study 1: Kabin360 VTON (Real Photographic Boutique Sliding Rail + Pixel-Masked Thermal Fit Heatmap) -->
         <article class="case-split reveal">
-          <div class="case-visual">
-            <div class="sim-controls">
-              <div class="sim-size-pills" role="group" aria-label="Try-on size selector">
-                <button type="button" class="size-pill" data-vton-size="S">S</button>
-                <button type="button" class="size-pill active" data-vton-size="M">M</button>
-                <button type="button" class="size-pill" data-vton-size="L">L</button>
+          <div class="case-visual vton-boutique" id="vtonBoutique">
+            <div class="boutique-top">
+              <div class="boutique-title-group">
+                <span class="boutique-heading" data-i18n="showcase.wardrobe">Kabin360 · Wardrobe</span>
+                <div class="boutique-sizes" role="group" aria-label="Try-on size selector">
+                  <button type="button" class="b-size-pill" data-vton-size="S">S</button>
+                  <button type="button" class="b-size-pill active" data-vton-size="M">M</button>
+                  <button type="button" class="b-size-pill" data-vton-size="L">L</button>
+                </div>
               </div>
-              <button type="button" class="sim-pause-btn" data-pause-canvas="vton" data-i18n="sim.pause">Pause</button>
+              <div class="boutique-nav-btns">
+                <button type="button" class="b-arrow-btn" id="railPrev" aria-label="Previous garment">‹</button>
+                <button type="button" class="b-arrow-btn" id="railNext" aria-label="Next garment">›</button>
+                <button type="button" class="b-pause-btn" data-pause-canvas="vton" data-i18n="sim.pause">Pause</button>
+              </div>
             </div>
-            <canvas id="canvasVton" width="1120" height="820" aria-label="Interactive Kabin360 VTON 3D Body Mesh and SegFormer Segmentation Simulation"></canvas>
-            <div class="sim-badge-float">
-              <span class="sim-dot"></span>
-              <span data-i18n="showcase.vtonBadge">sliding rack · CLO3D-style thermal fit heatmap</span>
+
+            <!-- Sliding Metallic Garment Rail -->
+            <div class="boutique-rail-wrap">
+              <div class="boutique-rail-bar" aria-hidden="true"></div>
+              <div class="boutique-rail-track" id="boutiqueRailTrack"></div>
             </div>
-            <p class="sim-caption" data-i18n="showcase.vtonCaption">
-              Garments glide along the rack and project onto the 3D mannequin with a live thermal tightness/looseness heatmap. Click a garment or switch S / M / L.
+
+            <!-- Selected Garment Real Thermal Fit Heatmap Stage -->
+            <div class="boutique-stage">
+              <div class="stage-garment-box" id="stageGarmentBox">
+                <img id="stageGarmentImg" src="assets/garments/g3_jacket.png" alt="Selected garment for fit heatmap" />
+                <div class="stage-heatmap-overlay" id="stageHeatmapOverlay" aria-hidden="true"></div>
+                <div class="stage-scanline" aria-hidden="true"></div>
+              </div>
+
+              <div class="stage-metrics">
+                <div class="stage-header-row">
+                  <span class="stage-item-name" id="stageItemName">Zip Track Jacket</span>
+                  <span class="stage-score-pill" id="stageScorePill">97% IDEAL</span>
+                </div>
+
+                <div class="stage-bars">
+                  <div class="fit-bar-row">
+                    <div class="fit-bar-top">
+                      <span data-i18n="fit.shoulder">Shoulder</span>
+                      <span id="fitShoulderVal">+0.3 cm · Ideal</span>
+                    </div>
+                    <div class="fit-bar-track"><div class="fit-bar-fill" id="fitShoulderBar"></div></div>
+                  </div>
+                  <div class="fit-bar-row">
+                    <div class="fit-bar-top">
+                      <span data-i18n="fit.chest">Chest</span>
+                      <span id="fitChestVal">+0.6 cm · Ideal</span>
+                    </div>
+                    <div class="fit-bar-track"><div class="fit-bar-fill" id="fitChestBar"></div></div>
+                  </div>
+                  <div class="fit-bar-row">
+                    <div class="fit-bar-top">
+                      <span data-i18n="fit.waist">Waist / Drape</span>
+                      <span id="fitWaistVal">+1.1 cm · Comfort</span>
+                    </div>
+                    <div class="fit-bar-track"><div class="fit-bar-fill" id="fitWaistBar"></div></div>
+                  </div>
+                </div>
+
+                <div class="thermal-legend">
+                  <span class="tl-tight" data-i18n="fit.tight">Tight</span>
+                  <div class="tl-gradient" aria-hidden="true"></div>
+                  <span class="tl-ideal" data-i18n="fit.ideal">Ideal</span>
+                  <div class="tl-gradient tl-g2" aria-hidden="true"></div>
+                  <span class="tl-loose" data-i18n="fit.loose">Loose</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="sim-caption boutique-caption" data-i18n="showcase.vtonCaption">
+              Select any garment from the sliding wardrobe rail to inspect its real-time thermal fit heatmap across S / M / L sizes.
             </p>
           </div>
 

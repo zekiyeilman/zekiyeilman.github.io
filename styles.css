@@ -1512,6 +1512,357 @@ button {
   overflow: hidden;
 }
 
+/* Kabin360 Light Editorial Boutique Wardrobe Rail + Real Thermal Fit Heatmap */
+.case-visual.vton-boutique {
+  background: #f8f7f3;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 24px 55px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+  color: #18181b;
+}
+
+.boutique-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.15rem 0.65rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.boutique-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.boutique-heading {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #18181b;
+  letter-spacing: 0.02em;
+}
+
+.boutique-sizes {
+  display: inline-flex;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 999px;
+  background: #eceae3;
+}
+
+.b-size-pill {
+  border: 0;
+  background: transparent;
+  color: #52525b;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+.b-size-pill.active {
+  background: #18181b;
+  color: #ffffff;
+}
+
+.boutique-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.b-arrow-btn,
+.b-pause-btn {
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #27272a;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: all 0.18s ease;
+}
+
+.b-arrow-btn {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.b-pause-btn {
+  padding: 0.28rem 0.72rem;
+}
+
+.b-arrow-btn:hover,
+.b-pause-btn:hover {
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+.boutique-rail-wrap {
+  position: relative;
+  padding: 1rem 0 0.75rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f8f7f3 0%, #f3f1ea 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.boutique-rail-bar {
+  position: absolute;
+  top: 22px;
+  left: 14px;
+  right: 14px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #b8b3a8 0%, #ebe9e4 45%, #8c877c 100%);
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.12);
+  z-index: 2;
+}
+
+.boutique-rail-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 8px 1rem 0;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rail-item {
+  flex: 0 0 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  opacity: 0.76;
+}
+
+.rail-item:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.rail-item.active {
+  opacity: 1;
+  transform: translateY(3px) scale(1.05);
+}
+
+.rail-hook {
+  width: 14px;
+  height: 15px;
+  border: 2px solid #8c877c;
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  margin-bottom: -3px;
+  position: relative;
+  z-index: 3;
+}
+
+.rail-img-frame {
+  width: 88px;
+  height: 108px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  padding: 4px;
+  transition: all 0.25s ease;
+}
+
+.rail-item.active .rail-img-frame {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.16), 0 0 0 1.5px #0284c7;
+}
+
+.rail-img-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.14));
+}
+
+.rail-name {
+  margin-top: 0.35rem;
+  font-size: 0.67rem;
+  font-weight: 500;
+  color: #3f3f46;
+  max-width: 92px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.boutique-stage {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  background: #ffffff;
+}
+
+.stage-garment-box {
+  position: relative;
+  height: 220px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 45%, #f8fafc 0%, #eef2f7 100%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  padding: 0.9rem;
+}
+
+.stage-garment-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.16));
+}
+
+.stage-heatmap-overlay {
+  position: absolute;
+  inset: 0.9rem;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+  transition: background 0.4s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.stage-scanline {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  z-index: 3;
+  background: linear-gradient(90deg, transparent, #06b6d4, #6366f1, transparent);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.8);
+  animation: stageScan 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.vton-boutique.paused .stage-scanline {
+  animation-play-state: paused;
+}
+
+@keyframes stageScan {
+  0%, 100% { top: 14%; opacity: 0.35; }
+  50% { top: 86%; opacity: 0.95; }
+}
+
+.stage-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stage-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.stage-item-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.stage-score-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+.stage-bars {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fit-bar-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: #475569;
+  margin-bottom: 0.22rem;
+}
+
+.fit-bar-top span:last-child {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #0f172a;
+}
+
+.fit-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.fit-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+.thermal-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #64748b;
+  padding-top: 0.25rem;
+}
+
+.tl-gradient {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f43f5e, #fb923c, #10b981);
+}
+
+.tl-gradient.tl-g2 {
+  background: linear-gradient(90deg, #10b981, #38bdf8, #6366f1);
+}
+
+.sim-caption.boutique-caption {
+  background: #f4f3ee;
+  color: #52525b;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+@media (max-width: 560px) {
+  .boutique-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
 .case-visual canvas {
   display: block;
   width: 100%;

@@ -26,9 +26,16 @@ const i18n = {
     "sim.resume": "Resume",
     "showcase.contrib": "Technical contribution",
     "showcase.outcome": "Outcome",
+    "showcase.wardrobe": "Kabin360 · Wardrobe",
+    "fit.shoulder": "Shoulder",
+    "fit.chest": "Chest",
+    "fit.waist": "Waist / Drape",
+    "fit.tight": "Tight",
+    "fit.ideal": "Ideal",
+    "fit.loose": "Loose",
     "showcase.vtonBadge": "sliding rack · thermal fit heatmap",
     "showcase.vtonCaption":
-      "Garments glide along the rack and project onto the 3D mannequin with a live thermal tightness/looseness heatmap. Click a garment or switch S / M / L.",
+      "Select any garment from the sliding wardrobe rail to inspect its real-time thermal fit heatmap across S / M / L sizes.",
     "showcase.vtonTitle": "Kabin360 — Size-Aware VTON",
     "showcase.vtonSub": "AI-powered 360° virtual try-on & 3D mannequin platform",
     "showcase.vtonIntro":
@@ -190,9 +197,16 @@ const i18n = {
     "sim.resume": "Devam et",
     "showcase.contrib": "Teknik katkım",
     "showcase.outcome": "Ortaya çıkan",
+    "showcase.wardrobe": "Kabin360 · Gardırop",
+    "fit.shoulder": "Omuz",
+    "fit.chest": "Göğüs",
+    "fit.waist": "Bel / Döküm",
+    "fit.tight": "Dar",
+    "fit.ideal": "İdeal",
+    "fit.loose": "Bol",
     "showcase.vtonBadge": "kayan askılık · termal beden ısı haritası",
     "showcase.vtonCaption":
-      "Askılıktan kayan kıyafet seçilip 3B mankene aktarılır; canlı darlık/bolluk termal ısı haritası hesaplanır. Kıyafete tıkla veya S / M / L değiştir.",
+      "Kayan gardırop askılığından istediğin kıyafete tıkla; S / M / L bedenlerine göre gerçek zamanlı termal darlık/bolluk ısı haritasını incele.",
     "showcase.vtonTitle": "Kabin360 — Beden Duyarlı VTON",
     "showcase.vtonSub": "Yapay zeka destekli 360° sanal giydirme ve 3B manken platformu",
     "showcase.vtonIntro":
@@ -997,412 +1011,157 @@ document.querySelectorAll(".sim-pause-btn").forEach((btn) => {
   });
 });
 
-/* 1) Kabin360 VTON Simulation: Realistic Sliding Boutique Garment Rack + 3D Shaded Mannequin + CLO3D Thermal Fit Heatmap */
-(function initVtonSim() {
-  const canvas = document.getElementById("canvasVton");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  let vtonSize = "M";
-  let hover = { x: -1, y: -1 };
-  let t = 0;
+/* 1) Kabin360 Real Photographic Boutique Sliding Rail + Pixel-Masked Thermal Fit Heatmap */
+(function initVtonBoutique() {
+  const track = document.getElementById("boutiqueRailTrack");
+  const container = document.getElementById("vtonBoutique");
+  const stageImg = document.getElementById("stageGarmentImg");
+  const heatmapOverlay = document.getElementById("stageHeatmapOverlay");
+  const itemNameEl = document.getElementById("stageItemName");
+  const scorePillEl = document.getElementById("stageScorePill");
+  const shVal = document.getElementById("fitShoulderVal");
+  const chVal = document.getElementById("fitChestVal");
+  const waVal = document.getElementById("fitWaistVal");
+  const shBar = document.getElementById("fitShoulderBar");
+  const chBar = document.getElementById("fitChestBar");
+  const waBar = document.getElementById("fitWaistBar");
+  if (!track || !stageImg) return;
 
-  // 4 distinct realistic garments on the sliding rack
-  const garments = [
-    { id: "blazer",   name: "Structured Blazer", baseA: "#1e3a5f", baseB: "#0f213a", trim: "#38bdf8", cut: "tailored", easeOffset: -0.3 },
-    { id: "overshirt",name: "Tech Overshirt",    baseA: "#134e4a", baseB: "#0b2e2c", trim: "#2dd4bf", cut: "regular",  easeOffset:  0.4 },
-    { id: "knit",     name: "Merino Crewneck",   baseA: "#312e81", baseB: "#1e1b4b", trim: "#818cf8", cut: "slim",     easeOffset: -0.5 },
-    { id: "jacket",   name: "Minimal Coat",      baseA: "#334155", baseB: "#1e293b", trim: "#7dd3fc", cut: "relaxed",  easeOffset:  0.8 }
+  const rackGarments = [
+    { img: "assets/garments/g1_dress.png",      en: "Flared Mini Dress",     tr: "Kısa Kollu Kloş Elbise" },
+    { img: "assets/garments/g2_sweatshirt.png", en: "Oversize Sweatshirt",   tr: "Oversize Sweatshirt" },
+    { img: "assets/garments/g3_jacket.png",     en: "Zip Track Jacket",      tr: "Fermuarlı Hırka" },
+    { img: "assets/garments/g4_skirt.png",      en: "Pleated Twill Skirt",   tr: "Kemerli Pileli Etek" },
+    { img: "assets/garments/g5_olive.png",      en: "Cotton Shirt Dress",    tr: "Uzun Kollu Elbise" },
+    { img: "assets/garments/g6_pullover.png",   en: "Half-Zip Knit Top",     tr: "Yarım Fermuarlı Kazak" }
   ];
 
-  let selectedIdx = 0;
-  let rackScroll = 0;       // smoothly interpolates toward selectedIdx
-  let autoCycleTimer = 0;
-  let transitionPulse = 0;  // 0..1 wave when switching garment
-
-  document.querySelectorAll("[data-vton-size]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      vtonSize = btn.dataset.vtonSize;
-      transitionPulse = 1;
-      document.querySelectorAll("[data-vton-size]").forEach((b) => b.classList.toggle("active", b === btn));
-    });
-  });
-
-  canvas.addEventListener("mousemove", (e) => {
-    const r = canvas.getBoundingClientRect();
-    hover.x = ((e.clientX - r.left) / r.width) * canvas.width;
-    hover.y = ((e.clientY - r.top) / r.height) * canvas.height;
-  });
-  canvas.addEventListener("mouseleave", () => { hover.x = -1; hover.y = -1; });
-
-  // Clicking on the top rack selects that garment immediately
-  canvas.addEventListener("click", (e) => {
-    const r = canvas.getBoundingClientRect();
-    const cx = ((e.clientX - r.left) / r.width) * canvas.width;
-    const cy = ((e.clientY - r.top) / r.height) * canvas.height;
-    if (cy >= 65 && cy <= 255) {
-      const slotW = 240;
-      const offset = Math.round((cx - canvas.width * 0.5) / slotW);
-      selectedIdx = (selectedIdx + offset + garments.length * 4) % garments.length;
-      autoCycleTimer = 0;
-      transitionPulse = 1;
-    }
-  });
-
-  const sizeHeat = {
+  const fitPresets = {
     S: {
       scale: 0.94,
-      shoulder: { val: "-1.4 cm", level: 0.92, col: "#f43f5e", status: "TIGHT" },
-      chest:    { val: "-0.8 cm", level: 0.78, col: "#fb923c", status: "SNUG" },
-      waist:    { val: "+0.4 cm", level: 0.45, col: "#2dd4bf", status: "IDEAL" },
-      score: 86,
-      tag: "SIZE S · HIGH SHOULDER TENSION"
+      score: { en: "86% SNUG", tr: "%86 DAR" },
+      pillBg: "rgba(244, 63, 94, 0.14)",
+      pillCol: "#be123c",
+      gradient: "radial-gradient(ellipse at 50% 24%, rgba(244,63,94,0.78) 0%, rgba(251,146,60,0.62) 38%, rgba(16,185,129,0.32) 72%, rgba(56,189,248,0.18) 100%)",
+      sh: { pct: 90, col: "#f43f5e", en: "-1.4 cm · Tight", tr: "-1.4 cm · Dar" },
+      ch: { pct: 78, col: "#fb923c", en: "-0.7 cm · Snug",  tr: "-0.7 cm · Sıkı" },
+      wa: { pct: 52, col: "#10b981", en: "+0.3 cm · Ideal", tr: "+0.3 cm · İdeal" }
     },
     M: {
       scale: 1.0,
-      shoulder: { val: "+0.3 cm", level: 0.48, col: "#10b981", status: "IDEAL" },
-      chest:    { val: "+0.6 cm", level: 0.44, col: "#22d3ee", status: "IDEAL" },
-      waist:    { val: "+1.1 cm", level: 0.36, col: "#38bdf8", status: "COMFORT" },
-      score: 97,
-      tag: "SIZE M · OPTIMAL ANSUR II FIT"
+      score: { en: "97% IDEAL", tr: "%97 İDEAL" },
+      pillBg: "rgba(16, 185, 129, 0.14)",
+      pillCol: "#047857",
+      gradient: "radial-gradient(ellipse at 50% 35%, rgba(16,185,129,0.68) 0%, rgba(34,211,238,0.52) 48%, rgba(56,189,248,0.36) 85%, rgba(99,102,241,0.22) 100%)",
+      sh: { pct: 54, col: "#10b981", en: "+0.3 cm · Ideal",   tr: "+0.3 cm · İdeal" },
+      ch: { pct: 50, col: "#06b6d4", en: "+0.6 cm · Ideal",   tr: "+0.6 cm · İdeal" },
+      wa: { pct: 44, col: "#38bdf8", en: "+1.1 cm · Comfort", tr: "+1.1 cm · Rahat" }
     },
     L: {
-      scale: 1.08,
-      shoulder: { val: "+1.8 cm", level: 0.28, col: "#38bdf8", status: "RELAXED" },
-      chest:    { val: "+2.4 cm", level: 0.22, col: "#60a5fa", status: "LOOSE" },
-      waist:    { val: "+3.2 cm", level: 0.14, col: "#818cf8", status: "DRAPED" },
-      score: 91,
-      tag: "SIZE L · RELAXED SILHOUETTE"
+      scale: 1.06,
+      score: { en: "91% RELAXED", tr: "%91 RAHAT" },
+      pillBg: "rgba(99, 102, 241, 0.14)",
+      pillCol: "#4338ca",
+      gradient: "radial-gradient(ellipse at 50% 45%, rgba(56,189,248,0.58) 0%, rgba(99,102,241,0.62) 55%, rgba(79,70,229,0.45) 100%)",
+      sh: { pct: 32, col: "#38bdf8", en: "+1.8 cm · Relaxed", tr: "+1.8 cm · Rahat" },
+      ch: { pct: 26, col: "#60a5fa", en: "+2.4 cm · Loose",   tr: "+2.4 cm · Bol" },
+      wa: { pct: 18, col: "#818cf8", en: "+3.2 cm · Draped",  tr: "+3.2 cm · Dökümlü" }
     }
   };
 
-  function drawRealisticRackGarment(x, y, g, isSelected, scaleFactor) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(scaleFactor, scaleFactor);
+  let activeIdx = 2;
+  let activeSize = "M";
 
-    // Chrome hanger hook wrapped cleanly over the rail
-    ctx.strokeStyle = isSelected ? "#e2e8f0" : "rgba(148,163,184,0.55)";
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(0, 6, 8, Math.PI * 1.05, Math.PI * 2.15);
-    ctx.lineTo(0, 22);
-    ctx.stroke();
+  function renderRail() {
+    track.innerHTML = rackGarments
+      .map(
+        (g, idx) => `
+        <button type="button" class="rail-item ${idx === activeIdx ? "active" : ""}" data-idx="${idx}">
+          <span class="rail-hook" aria-hidden="true"></span>
+          <span class="rail-img-frame"><img src="${g.img}" alt="${g[currentLang]}" loading="lazy" /></span>
+          <span class="rail-name">${g[currentLang]}</span>
+        </button>`
+      )
+      .join("");
 
-    // Sculpted wooden/titanium hanger shoulders
-    const hGrad = ctx.createLinearGradient(-46, 22, 46, 38);
-    hGrad.addColorStop(0, isSelected ? "#cbd5e1" : "#64748b");
-    hGrad.addColorStop(0.5, isSelected ? "#f8fafc" : "#94a3b8");
-    hGrad.addColorStop(1, isSelected ? "#94a3b8" : "#475569");
-    ctx.strokeStyle = hGrad;
-    ctx.lineWidth = 4.5;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(-48, 38);
-    ctx.quadraticCurveTo(0, 18, 48, 38);
-    ctx.stroke();
+    track.querySelectorAll(".rail-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeIdx = Number(btn.dataset.idx);
+        updateStage();
+      });
+    });
 
-    // Realistic draped fabric body with soft studio folds
-    const gGrad = ctx.createLinearGradient(-55, 36, 55, 138);
-    gGrad.addColorStop(0, g.baseA);
-    gGrad.addColorStop(0.55, g.baseB);
-    gGrad.addColorStop(1, "#090f1d");
-
-    ctx.beginPath();
-    ctx.moveTo(-16, 32);
-    ctx.quadraticCurveTo(0, 42, 16, 32);
-    ctx.lineTo(50, 42);
-    ctx.quadraticCurveTo(64, 52, 66, 98);
-    ctx.lineTo(48, 102);
-    ctx.lineTo(42, 66);
-    ctx.lineTo(44, 134);
-    ctx.quadraticCurveTo(0, 141, -44, 134);
-    ctx.lineTo(-42, 66);
-    ctx.lineTo(-48, 102);
-    ctx.lineTo(-66, 98);
-    ctx.quadraticCurveTo(-64, 52, -50, 42);
-    ctx.closePath();
-
-    ctx.fillStyle = gGrad;
-    ctx.shadowColor = isSelected ? g.trim + "66" : "rgba(0,0,0,0.45)";
-    ctx.shadowBlur = isSelected ? 22 : 10;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    // Subtle fabric crease highlights
-    ctx.strokeStyle = "rgba(255,255,255,0.12)";
-    ctx.lineWidth = 1.4;
-    ctx.beginPath();
-    ctx.moveTo(-18, 48); ctx.quadraticCurveTo(-22, 92, -16, 130);
-    ctx.moveTo(16, 48);  ctx.quadraticCurveTo(21, 90, 15, 130);
-    ctx.stroke();
-
-    // Collar / lapel detail
-    ctx.strokeStyle = isSelected ? g.trim : "rgba(148,163,184,0.35)";
-    ctx.lineWidth = isSelected ? 2.2 : 1.2;
-    ctx.stroke();
-
-    if (isSelected) {
-      // Crisp active selection reticle under garment
-      ctx.fillStyle = "rgba(8, 16, 32, 0.88)";
-      ctx.strokeStyle = g.trim;
-      ctx.lineWidth = 1.3;
-      ctx.beginPath(); ctx.roundRect(-64, 145, 128, 24, 6); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#f1f5f9";
-      ctx.font = "500 13px 'JetBrains Mono', monospace";
-      ctx.textAlign = "center";
-      ctx.fillText(g.name.toUpperCase(), 0, 161);
-      ctx.textAlign = "left";
-    }
-    ctx.restore();
+    // Smoothly slide rail so selected item stays centered in view
+    const shift = Math.max(0, activeIdx - 2) * 102;
+    track.style.transform = `translateX(-${Math.min(shift, 220)}px)`;
   }
 
-  function traceMannequinTorso(cx, cy, s, yaw) {
-    const sh = 148 * s, ch = 124 * s, wa = 96 * s, hp = 116 * s;
-    const dx = yaw * 12;
-    ctx.beginPath();
-    ctx.moveTo(cx - 32 + dx * 0.25, cy - 168);
-    ctx.bezierCurveTo(cx - 38, cy - 132, cx - sh * 0.65, cy - 122, cx - sh + dx * 0.35, cy - 102);
-    ctx.bezierCurveTo(cx - sh - 34, cy - 78, cx - sh - 46, cy + 5, cx - sh - 36, cy + 90);
-    ctx.lineTo(cx - sh + 8, cy + 100);
-    ctx.bezierCurveTo(cx - ch, cy - 10, cx - wa, cy + 68, cx - hp - dx * 0.2, cy + 188);
-    ctx.bezierCurveTo(cx - hp * 0.45, cy + 210, cx + hp * 0.45, cy + 210, cx + hp - dx * 0.2, cy + 188);
-    ctx.bezierCurveTo(cx + wa, cy + 68, cx + ch, cy - 10, cx + sh - 8, cy + 100);
-    ctx.lineTo(cx + sh + 36, cy + 90);
-    ctx.bezierCurveTo(cx + sh + 46, cy + 5, cx + sh + 34, cy - 78, cx + sh + dx * 0.35, cy - 102);
-    ctx.bezierCurveTo(cx + sh * 0.65, cy - 122, cx + 38, cy - 132, cx + 32 + dx * 0.25, cy - 168);
-    ctx.bezierCurveTo(cx + 14, cy - 154, cx - 14, cy - 154, cx - 32 + dx * 0.25, cy - 168);
-    ctx.closePath();
+  function updateStage() {
+    const g = rackGarments[activeIdx];
+    const p = fitPresets[activeSize];
+    const lang = currentLang === "tr" ? "tr" : "en";
+
+    stageImg.src = g.img;
+    stageImg.alt = g[lang];
+    stageImg.style.transform = `scale(${p.scale})`;
+
+    heatmapOverlay.style.background = p.gradient;
+    heatmapOverlay.style.webkitMaskImage = `url('${g.img}')`;
+    heatmapOverlay.style.maskImage = `url('${g.img}')`;
+    heatmapOverlay.style.transform = `scale(${p.scale})`;
+
+    itemNameEl.textContent = g[lang];
+    scorePillEl.textContent = p.score[lang];
+    scorePillEl.style.background = p.pillBg;
+    scorePillEl.style.color = p.pillCol;
+
+    shVal.textContent = p.sh[lang];
+    chVal.textContent = p.ch[lang];
+    waVal.textContent = p.wa[lang];
+
+    shBar.style.width = `${p.sh.pct}%`;
+    shBar.style.backgroundColor = p.sh.col;
+    chBar.style.width = `${p.ch.pct}%`;
+    chBar.style.backgroundColor = p.ch.col;
+    waBar.style.width = `${p.wa.pct}%`;
+    waBar.style.backgroundColor = p.wa.col;
+
+    renderRail();
   }
 
-  function drawCallout(x1, y1, x2, y2, title, detail, color, alignRight) {
-    ctx.save();
-    // Glowing anchor dot on mannequin
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath(); ctx.arc(x1, y1, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(x1, y1, 10, 0, Math.PI * 2); ctx.stroke();
+  document.querySelectorAll("[data-vton-size]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeSize = btn.dataset.vtonSize;
+      document.querySelectorAll("[data-vton-size]").forEach((b) => b.classList.toggle("active", b === btn));
+      updateStage();
+    });
+  });
 
-    // Clean elbow leader line
-    const midX = x1 + (x2 - x1) * 0.55;
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.moveTo(x1 + (alignRight ? 10 : -10), y1);
-    ctx.lineTo(midX, y2);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
+  const prevBtn = document.getElementById("railPrev");
+  const nextBtn = document.getElementById("railNext");
+  if (prevBtn) prevBtn.addEventListener("click", () => { activeIdx = (activeIdx - 1 + rackGarments.length) % rackGarments.length; updateStage(); });
+  if (nextBtn) nextBtn.addEventListener("click", () => { activeIdx = (activeIdx + 1) % rackGarments.length; updateStage(); });
 
-    // Crisp glass pill label
-    ctx.font = "600 15px 'JetBrains Mono', monospace";
-    const t1 = `${title}: ${detail}`;
-    const tw = ctx.measureText(t1).width + 24;
-    const bx = alignRight ? x2 : x2 - tw;
-    ctx.fillStyle = "rgba(7, 14, 28, 0.88)";
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.roundRect(bx, y2 - 17, tw, 34, 8); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#f1f5f9";
-    ctx.fillText(t1, bx + 12, y2 + 5);
-    ctx.restore();
+  // Sync pause class on boutique container
+  const pauseBtn = container.querySelector('[data-pause-canvas="vton"]');
+  if (pauseBtn) {
+    pauseBtn.addEventListener("click", () => {
+      container.classList.toggle("paused", simPaused.vton);
+    });
   }
 
-  function draw() {
+  // Re-render garment names when language switches
+  langButtons.forEach((btn) => btn.addEventListener("click", () => setTimeout(updateStage, 0)));
+
+  // Smooth auto-slide every 3.6s unless paused
+  setInterval(() => {
     if (!simPaused.vton) {
-      t += 0.018;
-      autoCycleTimer += 0.018;
-      if (autoCycleTimer > 4.2) {
-        selectedIdx = (selectedIdx + 1) % garments.length;
-        autoCycleTimer = 0;
-        transitionPulse = 1;
-      }
+      activeIdx = (activeIdx + 1) % rackGarments.length;
+      updateStage();
     }
-    transitionPulse *= 0.94;
+  }, 3600);
 
-    // Smooth shortest-path interpolation for sliding rack
-    let diff = selectedIdx - rackScroll;
-    if (diff > garments.length / 2) diff -= garments.length;
-    if (diff < -garments.length / 2) diff += garments.length;
-    rackScroll = (rackScroll + diff * 0.09 + garments.length) % garments.length;
-
-    const w = canvas.width, h = canvas.height;
-    const g = garments[selectedIdx];
-    const heat = sizeHeat[vtonSize];
-
-    // Deep studio lighting background
-    const bg = ctx.createRadialGradient(w * 0.5, h * 0.62, 60, w * 0.5, h * 0.55, w * 0.72);
-    bg.addColorStop(0, "#12213d");
-    bg.addColorStop(0.55, "#091224");
-    bg.addColorStop(1, "#050914");
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle studio grid
-    ctx.strokeStyle = "rgba(56, 189, 248, 0.055)";
-    ctx.lineWidth = 1;
-    for (let x = 44; x < w; x += 44) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = 44; y < h; y += 44) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-
-    /* ---- TOP ZONE: REALISTIC SLIDING BOUTIQUE GARMENT RACK ---- */
-    const railY = 84;
-    // Metallic brushed rail bar
-    const railGrad = ctx.createLinearGradient(0, railY - 4, 0, railY + 5);
-    railGrad.addColorStop(0, "#94a3b8");
-    railGrad.addColorStop(0.45, "#f8fafc");
-    railGrad.addColorStop(1, "#475569");
-    ctx.fillStyle = railGrad;
-    ctx.beginPath(); ctx.roundRect(68, railY - 3, w - 136, 7, 4); ctx.fill();
-
-    // Subtle spotlight beam from selected hanger down to mannequin
-    const spotGrad = ctx.createLinearGradient(w * 0.5, railY + 145, w * 0.5, 420);
-    spotGrad.addColorStop(0, g.trim + "2e");
-    spotGrad.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = spotGrad;
-    ctx.beginPath();
-    ctx.moveTo(w * 0.5 - 64, railY + 150);
-    ctx.lineTo(w * 0.5 + 64, railY + 150);
-    ctx.lineTo(w * 0.5 + 175, 420);
-    ctx.lineTo(w * 0.5 - 175, 420);
-    ctx.closePath();
-    ctx.fill();
-
-    // Draw sliding garments across the rack
-    const slotW = 245;
-    for (let i = 0; i < garments.length; i++) {
-      let rel = i - rackScroll;
-      if (rel > garments.length / 2) rel -= garments.length;
-      if (rel < -garments.length / 2) rel += garments.length;
-      const gx = w * 0.5 + rel * slotW;
-      const distNorm = Math.min(1, Math.abs(rel));
-      const isSel = Math.abs(rel) < 0.28;
-      const sc = 0.88 - distNorm * 0.16 + (isSel ? 0.08 : 0);
-      ctx.save();
-      ctx.globalAlpha = Math.max(0.32, 1 - distNorm * 0.55);
-      drawRealisticRackGarment(gx, railY, garments[i], isSel, sc);
-      ctx.restore();
-    }
-
-    /* ---- BOTTOM ZONE: 3D SCULPTED MANNEQUIN + CLO3D THERMAL FIT HEATMAP ---- */
-    const yaw = hover.x > 0 ? ((hover.x / w) - 0.5) * 1.1 : Math.sin(t * 0.65) * 0.35;
-    const cx = w * 0.5;
-    const cy = 515;
-
-    // 360° platform shadow & ring
-    ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
-    ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.ellipse(cx, cy + 206, 200, 28, 0, 0, Math.PI * 2); ctx.stroke();
-
-    // Render sculpted 3D garment + true thermal Fit Heatmap inside torso clip
-    ctx.save();
-    traceMannequinTorso(cx, cy, heat.scale, yaw);
-
-    // Base 3D studio-lit fabric shading (directional key light left -> soft shadow right)
-    const fabric3D = ctx.createLinearGradient(cx - 180, cy - 120, cx + 180, cy + 160);
-    fabric3D.addColorStop(0, g.baseA);
-    fabric3D.addColorStop(0.45, g.baseB);
-    fabric3D.addColorStop(1, "#0a1120");
-    ctx.fillStyle = fabric3D;
-    ctx.fill();
-    ctx.clip();
-
-    // CLO3D-style multi-zone thermal heatmap blooms (Shoulders, Chest, Waist)
-    function paintHeatBlob(bx, by, radius, hexColor, alpha) {
-      const rg = ctx.createRadialGradient(bx, by, 10, bx, by, radius);
-      rg.addColorStop(0, hexColor + alpha);
-      rg.addColorStop(0.55, hexColor + "44");
-      rg.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = rg;
-      ctx.fillRect(bx - radius, by - radius, radius * 2, radius * 2);
-    }
-
-    paintHeatBlob(cx - 95 * heat.scale, cy - 92, 130, heat.shoulder.col, "cc");
-    paintHeatBlob(cx + 95 * heat.scale, cy - 92, 130, heat.shoulder.col, "cc");
-    paintHeatBlob(cx, cy - 35, 165, heat.chest.col, "aa");
-    paintHeatBlob(cx, cy + 95, 155, heat.waist.col, "88");
-
-    // Subtle 3D cloth mesh contour lines (gives true 3D volume!)
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
-    ctx.lineWidth = 1.1;
-    for (let ry = -135; ry <= 175; ry += 22) {
-      ctx.beginPath();
-      ctx.moveTo(cx - 210, cy + ry);
-      ctx.quadraticCurveTo(cx + yaw * 24, cy + ry + 18, cx + 210, cy + ry);
-      ctx.stroke();
-    }
-    for (let rx = -120; rx <= 120; rx += 30) {
-      ctx.beginPath();
-      ctx.moveTo(cx + rx * 0.72 + yaw * 10, cy - 175);
-      ctx.quadraticCurveTo(cx + rx + yaw * 22, cy + 10, cx + rx * 0.85 - yaw * 8, cy + 205);
-      ctx.stroke();
-    }
-
-    // Soft specular highlight along left shoulder & chest for 3D realism
-    const spec = ctx.createLinearGradient(cx - 150, cy - 140, cx + 20, cy + 60);
-    spec.addColorStop(0, "rgba(255,255,255,0.22)");
-    spec.addColorStop(0.45, "rgba(255,255,255,0.04)");
-    spec.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = spec;
-    ctx.fillRect(cx - 220, cy - 180, 440, 400);
-
-    // Smooth transition scan wave when switching garment or size
-    const scanY = cy - 165 + ((Math.sin(t * 1.4) + 1) * 0.5) * 355;
-    const scanGrad = ctx.createLinearGradient(cx, scanY - 26, cx, scanY + 6);
-    scanGrad.addColorStop(0, "rgba(255,255,255,0)");
-    scanGrad.addColorStop(0.85, g.trim + "55");
-    scanGrad.addColorStop(1, "rgba(255,255,255,0.85)");
-    ctx.fillStyle = scanGrad;
-    ctx.fillRect(cx - 220, scanY - 26, 440, 32);
-    ctx.restore();
-
-    // Crisp rim outline around mannequin
-    ctx.save();
-    traceMannequinTorso(cx, cy, heat.scale, yaw);
-    ctx.strokeStyle = g.trim;
-    ctx.lineWidth = 2.2;
-    ctx.shadowColor = g.trim;
-    ctx.shadowBlur = 12 + transitionPulse * 14;
-    ctx.stroke();
-    ctx.restore();
-
-    /* ---- CLEAN NON-OVERLAPPING ARCHITECTURAL FIT CALLOUTS ---- */
-    drawCallout(cx - 115 * heat.scale, cy - 92, 225, cy - 122, "SHOULDER", `${heat.shoulder.val}`, heat.shoulder.col, false);
-    drawCallout(cx + 92 * heat.scale,  cy - 28, w - 245, cy - 58, "CHEST", `${heat.chest.val}`, heat.chest.col, true);
-    drawCallout(cx - 86 * heat.scale,  cy + 98, 225, cy + 108, "WAIST", `${heat.waist.val}`, heat.waist.col, false);
-
-    /* ---- RIGHT-SIDE THERMAL COLORBAR SCALE (TIGHT -> IDEAL -> LOOSE) ---- */
-    const barX = w - 62, barY = 365, barH = 210, barW = 14;
-    const cbGrad = ctx.createLinearGradient(barX, barY, barX, barY + barH);
-    cbGrad.addColorStop(0, "#f43f5e");
-    cbGrad.addColorStop(0.28, "#fb923c");
-    cbGrad.addColorStop(0.55, "#10b981");
-    cbGrad.addColorStop(0.78, "#38bdf8");
-    cbGrad.addColorStop(1, "#818cf8");
-    ctx.fillStyle = cbGrad;
-    ctx.beginPath(); ctx.roundRect(barX, barY, barW, barH, 7); ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.28)";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    ctx.fillStyle = "#94a3b8";
-    ctx.font = "500 12px 'JetBrains Mono', monospace";
-    ctx.fillText("TIGHT", barX - 12, barY - 12);
-    ctx.fillText("IDEAL", barX - 12, barY + barH * 0.53);
-    ctx.fillText("LOOSE", barX - 12, barY + barH + 18);
-
-    // Bottom-left telemetry pill
-    const summaryText = `${g.name.toUpperCase()} · ${heat.tag} · ${heat.score}%`;
-    ctx.font = "500 17px 'JetBrains Mono', monospace";
-    const stw = ctx.measureText(summaryText).width;
-    ctx.fillStyle = "rgba(6, 13, 28, 0.88)";
-    ctx.strokeStyle = g.trim;
-    ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.roundRect(28, h - 98, stw + 36, 44, 10); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "#f1f5f9";
-    ctx.fillText(summaryText, 46, h - 70);
-
-    requestAnimationFrame(draw);
-  }
-  draw();
+  updateStage();
 })();
 
 /* 2) Intelligent QoS Routing Topology Simulation */
