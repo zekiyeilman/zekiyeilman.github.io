@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zekiye İlman — Computer Engineering Portfolio</title>
-  <meta name="description" content="Portfolio of Zekiye İlman — Final-year Computer Engineering student at Bartın University specializing in AI, Computer Vision, Cloud-Native Systems, Network Optimization, and Embedded Systems." />
-  <meta property="og:title" content="Zekiye İlman — Computer Engineering Portfolio" />
+  <title>Zekiye Ilman — Computer Engineering Portfolio</title>
+  <meta name="description" content="Portfolio of Zekiye Ilman — Final-year Computer Engineering student at Bartın University specializing in AI, Computer Vision, Cloud-Native Systems, Network Optimization, and Embedded Systems." />
+  <meta property="og:title" content="Zekiye Ilman — Computer Engineering Portfolio" />
   <meta property="og:description" content="AI, Computer Vision, Cloud-Native Systems, Network Optimization & Embedded Systems. Seeking 7+1 Industry Placement." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='50%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='600' font-size='26' fill='%23ffffff'%3EZI%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Ctext x='13' y='44' font-family='sans-serif' font-weight='700' font-size='34' fill='%230c1729'%3Ezi%3C/text%3E%3Ccircle cx='49' cy='40' r='4.5' fill='%2306b6d4'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Exo+2:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
@@ -22,13 +23,13 @@
   <!-- Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Zekiye İlman Home">
-        <span class="brand-mark">ZI</span>
-        <span class="brand-text">Zekiye İlman</span>
+      <a href="#top" class="brand" aria-label="Zekiye Ilman Home">
+        <span class="brand-monogram" aria-hidden="true">zi<span class="brand-dot">.</span></span>
+        <span class="brand-text">Zekiye Ilman</span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary">
-        <a href="#focus" data-i18n="nav.focus">Focus</a>
+        <a href="#showcase" data-i18n="nav.showcase">Featured</a>
         <a href="#projects" data-i18n="nav.projects">Projects</a>
         <a href="#experience" data-i18n="nav.experience">Experience</a>
         <a href="#skills" data-i18n="nav.skills">Skills</a>
@@ -44,6 +45,17 @@
           <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
           <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
         </div>
+
+        <button type="button" class="cv-nav-btn" id="navCvBtn">
+          <span data-i18n="nav.cv">View CV</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
+        </button>
+
         <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="4"></circle>
@@ -53,6 +65,7 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
+
         <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="7" x2="21" y2="7"></line>
@@ -75,7 +88,7 @@
           </div>
 
           <h1 class="hero-title">
-            <span class="hero-name">Zekiye İlman</span>
+            <span class="hero-name">Zekiye Ilman</span>
             <span class="hero-role" data-i18n="hero.role">Computer Engineering Student building AI, Cloud-Native &amp; Embedded Systems.</span>
           </h1>
 
@@ -84,8 +97,8 @@
           </p>
 
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">
-              <span data-i18n="hero.ctaProjects">Explore Projects</span>
+            <a href="#showcase" class="btn btn-primary">
+              <span data-i18n="hero.ctaProjects">Explore Interactive Work</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M5 12h14m-7-7 7 7-7 7"></path>
               </svg>
@@ -173,60 +186,151 @@
       </div>
     </section>
 
-    <!-- Core Focus Pillars -->
-    <section class="section" id="focus">
+    <!-- Interactive Editorial Case Studies (Fluid Split Layout with Live Motion Canvases) -->
+    <section class="section showcase-section" id="showcase">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="focus.eyebrow">01 / Engineering Domains</span>
-          <h2 class="section-title" data-i18n="focus.title">Core Areas of Focus</h2>
-          <p class="section-desc" data-i18n="focus.desc">
-            Bridging applied AI research, cloud-native deployment, and low-level hardware engineering to build reliable, measurable systems.
+          <span class="eyebrow" data-i18n="showcase.eyebrow">01 / Interactive Case Studies</span>
+          <h2 class="section-title" data-i18n="showcase.title">Flagship Systems in Motion</h2>
+          <p class="section-desc" data-i18n="showcase.desc">
+            Hover or interact with the live technical simulations below to explore how each system works under the hood.
           </p>
         </div>
 
-        <div class="pillars-grid">
-          <article class="pillar-card reveal">
-            <div class="pillar-index">01</div>
-            <h3 data-i18n="focus.p1Title">AI &amp; Computer Vision</h3>
-            <p data-i18n="focus.p1Desc">
-              Human pose estimation, semantic clothing segmentation, imbalanced-class ML workflows, and predictive modeling with Python, MediaPipe, SegFormer, Scikit-learn, and XGBoost.
+        <!-- Case Study 1: Kabin360 VTON (Animated Hanger & Virtual Try-On Pipeline) -->
+        <article class="case-split reveal">
+          <div class="case-visual">
+            <div class="sim-controls">
+              <div class="sim-size-pills" role="group" aria-label="Try-on size selector">
+                <button type="button" class="size-pill" data-vton-size="S">S</button>
+                <button type="button" class="size-pill active" data-vton-size="M">M</button>
+                <button type="button" class="size-pill" data-vton-size="L">L</button>
+              </div>
+              <button type="button" class="sim-pause-btn" data-pause-canvas="vton" data-i18n="sim.pause">Pause</button>
+            </div>
+            <canvas id="canvasVton" width="560" height="440" aria-label="Interactive Kabin360 VTON Hanger and Segmentation Simulation"></canvas>
+            <div class="sim-badge-float">
+              <span class="sim-dot"></span>
+              <span data-i18n="showcase.vtonBadge">simulated garment fit &amp; segmentation</span>
+            </div>
+            <p class="sim-caption" data-i18n="showcase.vtonCaption">
+              Garments glide off the hanger onto pose landmarks with real-time segmentation &amp; fit heatmap. Switch S / M / L or hover to inspect.
             </p>
-          </article>
+          </div>
 
-          <article class="pillar-card reveal">
-            <div class="pillar-index">02</div>
-            <h3 data-i18n="focus.p2Title">Cloud &amp; Network Optimization</h3>
-            <p data-i18n="focus.p2Desc">
-              Containerized microservices on Google Kubernetes Engine (GKE), automated CI/CD pipelines, and metaheuristic &amp; reinforcement learning QoS routing on large network topologies.
+          <div class="case-body">
+            <div class="case-kicker">2026 · PyTorch · MediaPipe · SegFormer · FastAPI · Three.js</div>
+            <h3 class="case-title" data-i18n="showcase.vtonTitle">Kabin360 — Size-Aware VTON</h3>
+            <p class="case-subtitle" data-i18n="showcase.vtonSub">AI-powered 360° virtual try-on &amp; 3D mannequin platform</p>
+            <p class="case-intro" data-i18n="showcase.vtonIntro">
+              An end-to-end e-commerce fitting prototype combining human pose estimation, semantic garment segmentation, and physics-aware anatomical scaling.
             </p>
-          </article>
 
-          <article class="pillar-card reveal">
-            <div class="pillar-index">03</div>
-            <h3 data-i18n="focus.p3Title">Embedded &amp; Systems Engineering</h3>
-            <p data-i18n="focus.p3Desc">
-              Real-time autonomous vehicle navigation on Arduino/ESP32, low-level STM32 ARM driver development with HAL and interrupts, ROS 2, and x86/x64 assembler architecture in Java.
-            </p>
-          </article>
+            <h4 class="case-subhead" data-i18n="showcase.contrib">Technical contribution</h4>
+            <ul class="case-list">
+              <li data-i18n="showcase.vtonB1">Built the modular CV &amp; generative pipeline integrating MediaPipe pose landmarks, SegFormer/U2Net clothing masks, TPS garment pre-warping, and CatVTON/IDM-VTON HD rendering.</li>
+              <li data-i18n="showcase.vtonB2">Implemented ANSUR II 3D-to-2D body scaling and tightness/looseness Fit Heatmap scoring for size recommendations.</li>
+              <li data-i18n="showcase.vtonB3">Architected the Kabin360 web stack using FastAPI, React + TypeScript + Three.js 360° viewer, headless Blender mesh remeshing, and Selenium size-chart scraping.</li>
+            </ul>
 
-          <article class="pillar-card reveal">
-            <div class="pillar-index">04</div>
-            <h3 data-i18n="focus.p4Title">Cybersecurity &amp; Leadership</h3>
-            <p data-i18n="focus.p4Desc">
-              120-hour Siber Vatan training in penetration testing, malware analysis, and reverse engineering—combined with founding-board club leadership and TEKNOFEST team captaincy.
+            <h4 class="case-subhead" data-i18n="showcase.outcome">Outcome</h4>
+            <p class="case-outcome" data-i18n="showcase.vtonOutcome">
+              A complete virtual fitting cabin where users preview garments across sizes with real-time fit diagnostics instead of guessing size charts.
             </p>
-          </article>
-        </div>
+          </div>
+        </article>
+
+        <!-- Case Study 2: Intelligent QoS Routing & Network Optimization -->
+        <article class="case-split case-split-reverse reveal">
+          <div class="case-visual">
+            <div class="sim-controls">
+              <div class="sim-size-pills" role="group" aria-label="Routing algorithm selector">
+                <button type="button" class="size-pill active" data-qos-algo="qlearning">Q-Learn</button>
+                <button type="button" class="size-pill" data-qos-algo="ga">GA</button>
+                <button type="button" class="size-pill" data-qos-algo="sarsa">SARSA</button>
+              </div>
+              <button type="button" class="sim-pause-btn" data-pause-canvas="qos" data-i18n="sim.pause">Pause</button>
+            </div>
+            <canvas id="canvasQos" width="560" height="440" aria-label="Interactive QoS Network Routing Topology Simulation"></canvas>
+            <div class="sim-badge-float">
+              <span class="sim-dot cyan"></span>
+              <span data-i18n="showcase.qosBadge">live QoS routing &amp; Pareto pathing</span>
+            </div>
+            <p class="sim-caption" data-i18n="showcase.qosCaption">
+              Data packets traverse optimal paths balancing speed, security, and cost across multi-node topologies. Switch algorithms or hover nodes.
+            </p>
+          </div>
+
+          <div class="case-body">
+            <div class="case-kicker">2025 · Python · Streamlit · NetworkX · Plotly · RL</div>
+            <h3 class="case-title" data-i18n="showcase.qosTitle">Intelligent QoS Routing</h3>
+            <p class="case-subtitle" data-i18n="showcase.qosSub">Multi-objective network optimization &amp; decision dashboard</p>
+            <p class="case-intro" data-i18n="showcase.qosIntro">
+              An interactive decision support platform for data center networks comparing metaheuristic and reinforcement learning routing algorithms.
+            </p>
+
+            <h4 class="case-subhead" data-i18n="showcase.contrib">Technical contribution</h4>
+            <ul class="case-list">
+              <li data-i18n="showcase.qosB1">Co-developed the Streamlit &amp; Plotly analytics dashboard benchmarking Genetic Algorithm (GA), Simulated Annealing (SA), Q-Learning, and SARSA.</li>
+              <li data-i18n="showcase.qosB2">Modeled complex 250-node network topologies in NetworkX with real-time dynamic Pareto trade-off curves for speed, security, and cost.</li>
+              <li data-i18n="showcase.qosB3">Reduced computation latency through edge sampling and asynchronous caching strategies.</li>
+            </ul>
+
+            <h4 class="case-subhead" data-i18n="showcase.outcome">Outcome</h4>
+            <p class="case-outcome" data-i18n="showcase.qosOutcome">
+              Enables network engineers to visually compare routing strategies under dynamic traffic constraints in real time.
+            </p>
+          </div>
+        </article>
+
+        <!-- Case Study 3: Autonomous Vehicle & Embedded Sensor Fusion -->
+        <article class="case-split reveal">
+          <div class="case-visual">
+            <div class="sim-controls">
+              <span class="sim-chip-static">ESP32 · PID · ULTRASONIC</span>
+              <button type="button" class="sim-pause-btn" data-pause-canvas="rover" data-i18n="sim.pause">Pause</button>
+            </div>
+            <canvas id="canvasRover" width="560" height="440" aria-label="Interactive Autonomous Vehicle Line Following and Obstacle Avoidance Simulation"></canvas>
+            <div class="sim-badge-float">
+              <span class="sim-dot mint"></span>
+              <span data-i18n="showcase.roverBadge">real-time sensor fusion &amp; avoidance</span>
+            </div>
+            <p class="sim-caption" data-i18n="showcase.roverCaption">
+              Autonomous vehicle tracks the line, scans ahead with ultrasonic rays, and smoothly reroutes around obstacles. Move cursor to place an obstacle.
+            </p>
+          </div>
+
+          <div class="case-body">
+            <div class="case-kicker">2026 · C/C++ · Arduino · ESP32 · STM32</div>
+            <h3 class="case-title" data-i18n="showcase.roverTitle">Autonomous Navigation Vehicle</h3>
+            <p class="case-subtitle" data-i18n="showcase.roverSub">Real-time line following &amp; obstacle avoidance controller</p>
+            <p class="case-intro" data-i18n="showcase.roverIntro">
+              Embedded autonomous vehicle control firmware fusing IR line-array telemetry with ultrasonic obstacle detection for smooth real-time steering.
+            </p>
+
+            <h4 class="case-subhead" data-i18n="showcase.contrib">Technical contribution</h4>
+            <ul class="case-list">
+              <li data-i18n="showcase.roverB1">Programmed real-time navigation and motor control loops in C/C++ on Arduino/ESP32 microcontrollers.</li>
+              <li data-i18n="showcase.roverB2">Combined multi-sensor fusion logic to seamlessly transition between line tracking and dynamic obstacle avoidance.</li>
+              <li data-i18n="showcase.roverB3">Complemented with low-level STM32 ARM HAL &amp; hardware-interrupt driver development using OpenOCD and ST-Link.</li>
+            </ul>
+
+            <h4 class="case-subhead" data-i18n="showcase.outcome">Outcome</h4>
+            <p class="case-outcome" data-i18n="showcase.roverOutcome">
+              Reliable, responsive autonomous navigation capable of handling curved tracks and unexpected obstacles without stalling.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- All 10 Projects Archive with Animated Micro-Visuals -->
     <section class="section" id="projects">
       <div class="container">
         <div class="section-head section-head-split reveal">
           <div>
-            <span class="eyebrow" data-i18n="projects.eyebrow">02 / Selected Engineering Work</span>
-            <h2 class="section-title" data-i18n="projects.title">Projects &amp; Systems</h2>
+            <span class="eyebrow" data-i18n="projects.eyebrow">02 / Complete Engineering Archive</span>
+            <h2 class="section-title" data-i18n="projects.title">All Projects &amp; Systems</h2>
           </div>
 
           <div class="filter-bar" role="tablist" aria-label="Filter projects by category" id="projectFilters">
@@ -266,7 +370,6 @@
         </div>
 
         <div class="exp-layout">
-          <!-- Timeline -->
           <div class="timeline reveal">
             <article class="timeline-item">
               <div class="timeline-meta">
@@ -317,7 +420,6 @@
             </article>
           </div>
 
-          <!-- Right column: Certifications & Languages -->
           <div class="credentials-col reveal">
             <div class="cred-card">
               <div class="cred-header">
@@ -469,7 +571,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Zekiye İlman. <span data-i18n="footer.rights">Built with precision &amp; clean engineering.</span></p>
+      <p>© <span id="year">2026</span> Zekiye Ilman. <span data-i18n="footer.rights">Built with precision &amp; clean engineering.</span></p>
       <div class="footer-links">
         <a href="https://github.com/zekiyeilman" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/zekiye-ilman/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -515,4 +617,3 @@
   <script src="app.js"></script>
 </body>
 </html>
-

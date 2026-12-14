@@ -4,18 +4,73 @@
 
 const i18n = {
   en: {
-    "meta.title": "Zekiye İlman — Computer Engineering Portfolio",
+    "meta.title": "Zekiye Ilman — Computer Engineering Portfolio",
+    "nav.showcase": "Featured",
     "nav.focus": "Focus",
     "nav.projects": "Projects",
     "nav.experience": "Experience",
     "nav.skills": "Skills",
     "nav.contact": "Contact",
+    "nav.cv": "View CV",
     "hero.status": "Seeking 7+1 Industry Placement · 2026–2027",
     "hero.role": "Computer Engineering Student building AI, Cloud-Native & Embedded Systems.",
     "hero.lead":
       "Final-year Computer Engineering student at Bartın University (B.Sc., 2023–2027). I engineer end-to-end systems spanning computer vision, machine learning, Kubernetes/GKE microservices, intelligent network optimization, and STM32/ESP32 embedded software.",
-    "hero.ctaProjects": "Explore Projects",
+    "hero.ctaProjects": "Explore Interactive Work",
     "hero.ctaContact": "Get in Touch",
+    "showcase.eyebrow": "01 / Interactive Case Studies",
+    "showcase.title": "Flagship Systems in Motion",
+    "showcase.desc":
+      "Hover or interact with the live technical simulations below to explore how each system works under the hood.",
+    "sim.pause": "Pause",
+    "sim.resume": "Resume",
+    "showcase.contrib": "Technical contribution",
+    "showcase.outcome": "Outcome",
+    "showcase.vtonBadge": "simulated garment fit & segmentation",
+    "showcase.vtonCaption":
+      "Garments glide off the hanger onto pose landmarks with real-time segmentation & fit heatmap. Switch S / M / L or hover to inspect.",
+    "showcase.vtonTitle": "Kabin360 — Size-Aware VTON",
+    "showcase.vtonSub": "AI-powered 360° virtual try-on & 3D mannequin platform",
+    "showcase.vtonIntro":
+      "An end-to-end e-commerce fitting prototype combining human pose estimation, semantic garment segmentation, and physics-aware anatomical scaling.",
+    "showcase.vtonB1":
+      "Built the modular CV & generative pipeline integrating MediaPipe pose landmarks, SegFormer/U2Net clothing masks, TPS garment pre-warping, and CatVTON/IDM-VTON HD rendering.",
+    "showcase.vtonB2":
+      "Implemented ANSUR II 3D-to-2D body scaling and tightness/looseness Fit Heatmap scoring for size recommendations.",
+    "showcase.vtonB3":
+      "Architected the Kabin360 web stack using FastAPI, React + TypeScript + Three.js 360° viewer, headless Blender mesh remeshing, and Selenium size-chart scraping.",
+    "showcase.vtonOutcome":
+      "A complete virtual fitting cabin where users preview garments across sizes with real-time fit diagnostics instead of guessing size charts.",
+    "showcase.qosBadge": "live QoS routing & Pareto pathing",
+    "showcase.qosCaption":
+      "Data packets traverse optimal paths balancing speed, security, and cost across multi-node topologies. Switch algorithms or hover nodes.",
+    "showcase.qosTitle": "Intelligent QoS Routing",
+    "showcase.qosSub": "Multi-objective network optimization & decision dashboard",
+    "showcase.qosIntro":
+      "An interactive decision support platform for data center networks comparing metaheuristic and reinforcement learning routing algorithms.",
+    "showcase.qosB1":
+      "Co-developed the Streamlit & Plotly analytics dashboard benchmarking Genetic Algorithm (GA), Simulated Annealing (SA), Q-Learning, and SARSA.",
+    "showcase.qosB2":
+      "Modeled complex 250-node network topologies in NetworkX with real-time dynamic Pareto trade-off curves for speed, security, and cost.",
+    "showcase.qosB3":
+      "Reduced computation latency through edge sampling and asynchronous caching strategies.",
+    "showcase.qosOutcome":
+      "Enables network engineers to visually compare routing strategies under dynamic traffic constraints in real time.",
+    "showcase.roverBadge": "real-time sensor fusion & avoidance",
+    "showcase.roverCaption":
+      "Autonomous vehicle tracks the line, scans ahead with ultrasonic rays, and smoothly reroutes around obstacles. Move cursor to place an obstacle.",
+    "showcase.roverTitle": "Autonomous Navigation Vehicle",
+    "showcase.roverSub": "Real-time line following & obstacle avoidance controller",
+    "showcase.roverIntro":
+      "Embedded autonomous vehicle control firmware fusing IR line-array telemetry with ultrasonic obstacle detection for smooth real-time steering.",
+    "showcase.roverB1":
+      "Programmed real-time navigation and motor control loops in C/C++ on Arduino/ESP32 microcontrollers.",
+    "showcase.roverB2":
+      "Combined multi-sensor fusion logic to seamlessly transition between line tracking and dynamic obstacle avoidance.",
+    "showcase.roverB3":
+      "Complemented with low-level STM32 ARM HAL & hardware-interrupt driver development using OpenOCD and ST-Link.",
+    "showcase.roverOutcome":
+      "Reliable, responsive autonomous navigation capable of handling curved tracks and unexpected obstacles without stalling.",
     "dossier.educationKey": "Education",
     "dossier.educationVal": "B.Sc. Computer Engineering · Bartın Univ.",
     "dossier.locationKey": "Location",
@@ -113,18 +168,73 @@ const i18n = {
     "toast.copied": "Email copied to clipboard: zekiyeilman004@gmail.com"
   },
   tr: {
-    "meta.title": "Zekiye İlman — Bilgisayar Mühendisliği Portfolyosu",
+    "meta.title": "Zekiye Ilman — Bilgisayar Mühendisliği Portfolyosu",
+    "nav.showcase": "Öne Çıkanlar",
     "nav.focus": "Uzmanlık",
     "nav.projects": "Projeler",
     "nav.experience": "Deneyim",
     "nav.skills": "Yetenekler",
     "nav.contact": "İletişim",
+    "nav.cv": "CV'mi incele",
     "hero.status": "7+1 İşletmede Mesleki Eğitim (Staj) Arayışında · 2026–2027",
     "hero.role": "Yapay Zeka, Bulut Tabanlı Sistemler ve Gömülü Yazılım geliştiren Bilgisayar Mühendisliği Öğrencisi.",
     "hero.lead":
       "Bartın Üniversitesi Bilgisayar Mühendisliği son sınıf öğrencisiyim (2023–2027). Bilgisayarlı görü, makine öğrenmesi, Kubernetes/GKE mikroservis mimarileri, akıllı ağ optimizasyonu ve STM32/ESP32 gömülü sistemleri alanında uçtan uca mühendislik projeleri geliştiriyorum.",
-    "hero.ctaProjects": "Projeleri İncele",
+    "hero.ctaProjects": "Etkileşimli Projeleri İncele",
     "hero.ctaContact": "İletişime Geç",
+    "showcase.eyebrow": "01 / Etkileşimli Proje Vitrini",
+    "showcase.title": "Canlı Mühendislik Simülasyonları",
+    "showcase.desc":
+      "Her sistemin perde arkasında nasıl çalıştığını görmek için aşağıdaki canlı simülasyonların üzerinde imleci gezdirebilir veya modları değiştirebilirsin.",
+    "sim.pause": "Duraklat",
+    "sim.resume": "Devam et",
+    "showcase.contrib": "Teknik katkım",
+    "showcase.outcome": "Ortaya çıkan",
+    "showcase.vtonBadge": "temsili segmentasyon & beden uyumu",
+    "showcase.vtonCaption":
+      "Kıyafetler askıdan eklem noktalarına hizalanır; gerçek zamanlı segmentasyon ve darlık/bolluk analizi çalışır. S / M / L seç veya imleci gezdir.",
+    "showcase.vtonTitle": "Kabin360 — Beden Duyarlı VTON",
+    "showcase.vtonSub": "Yapay zeka destekli 360° sanal giydirme ve 3B manken platformu",
+    "showcase.vtonIntro":
+      "E-ticaret platformları için insan poz tahmini, semantik kıyafet segmentasyonu ve fizik duyarlı anatomik ölçeklendirmeyi birleştiren araştırma prototipi.",
+    "showcase.vtonB1":
+      "MediaPipe poz noktaları, SegFormer/U2Net kıyafet maskeleri, TPS bükme ve CatVTON/IDM-VTON HD render'ı birleştiren modüler CV hattını geliştirdim.",
+    "showcase.vtonB2":
+      "Beden önerisi için ANSUR II 3B-2B anatomik ölçeklendirme ve darlık/bolluk ısı haritası (Fit Heatmap) analizini uyguladım.",
+    "showcase.vtonB3":
+      "FastAPI backend, React + TypeScript + Three.js 360° görüntüleyici, başsız Blender ağ temizleme ve Selenium beden tablosu kazıyıcısını kurguladım.",
+    "showcase.vtonOutcome":
+      "Kullanıcıların beden tablosu tahmin etmek yerine farklı bedenlerdeki uyumu anlık görselleştirebildiği bütüncül bir sanal deneme kabini.",
+    "showcase.qosBadge": "canlı QoS yönlendirme & Pareto analizi",
+    "showcase.qosCaption":
+      "Veri paketleri çok düğümlü ağ topolojisinde hız, güvenlik ve maliyet dengesine göre en iyi rotayı seçer. Algoritma değiştir veya düğümlerin üzerine gel.",
+    "showcase.qosTitle": "Akıllı QoS Ağ Yönlendirme",
+    "showcase.qosSub": "Çok amaçlı ağ optimizasyonu ve karar destek paneli",
+    "showcase.qosIntro":
+      "Veri merkezi ağlarında metasezgisel ve pekiştirmeli öğrenme tabanlı yönlendirme algoritmalarını kıyaslayan etkileşimli karar destek platformu.",
+    "showcase.qosB1":
+      "Ekip arkadaşlarımla Genetik Algoritma (GA), Benzetimli Tavlama (SA), Q-Learning ve SARSA algoritmalarını karşılaştıran Streamlit & Plotly panelini geliştirdim.",
+    "showcase.qosB2":
+      "NetworkX üzerinde 250 düğümlü karmaşık ağ topolojilerinde hız, güvenlik ve maliyet odaklı dinamik Pareto analizleri modeledim.",
+    "showcase.qosB3":
+      "Kenar örneklemesi (edge sampling) ve asenkron önbellekleme ile hesaplama gecikmesini düşürdüm.",
+    "showcase.qosOutcome":
+      "Ağ mühendislerinin dinamik trafik kısıtları altında yönlendirme stratejilerini gerçek zamanlı görsel olarak kıyaslayabilmesini sağlayan sistem.",
+    "showcase.roverBadge": "gerçek zamanlı sensör füzyonu & kaçış",
+    "showcase.roverCaption":
+      "Otonom araç çizgiyi izler, ultrasonik ışınlarla önünü tarar ve engellerin etrafından akıcı biçimde dolaşır. İmleçle engel yerleştirebilirsin.",
+    "showcase.roverTitle": "Otonom Navigasyon Aracı",
+    "showcase.roverSub": "Gerçek zamanlı çizgi izleyen ve engelden kaçan gömülü kontrolcü",
+    "showcase.roverIntro":
+      "Kızılötesi çizgi dizisi verileriyle ultrasonik engel algılamayı birleştirerek akıcı gerçek zamanlı yönlendirme sağlayan gömülü otonom araç yazılımı.",
+    "showcase.roverB1":
+      "Arduino/ESP32 mikrodenetleyicileri üzerinde C/C++ ile gerçek zamanlı navigasyon ve motor kontrol döngülerini programladım.",
+    "showcase.roverB2":
+      "Çizgi takibi ile dinamik engelden kaçış arasında kesintisiz geçiş yapan çoklu sensör füzyonu mantığını geliştirdim.",
+    "showcase.roverB3":
+      "OpenOCD ve ST-Link iş akışıyla STM32 ARM üzerinde HAL kütüphaneleri ve donanım kesmeleriyle düşük seviyeli sürücüler yazdım.",
+    "showcase.roverOutcome":
+      "Kıvrımlı parkurlarda ve beklenmedik engellerde duraksamadan tepki veren kararlı bir otonom navigasyon mimarisi.",
     "dossier.educationKey": "Eğitim",
     "dossier.educationVal": "Bilgisayar Mühendisliği · Bartın Üni.",
     "dossier.locationKey": "Konum",
@@ -610,6 +720,111 @@ langButtons.forEach((btn) => {
   btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
 });
 
+/* Thematic Animated Micro-Visuals for Project Archive Cards */
+function getProjectAnimHtml(projectId) {
+  const visuals = {
+    vton: {
+      label: "hanger · 360° fit",
+      svg: `<svg viewBox="0 0 110 38" fill="none">
+        <line x1="6" y1="6" x2="48" y2="6" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+        <g class="anim-hanger">
+          <path d="M24 6 C24 3, 28 3, 28 6 C28 8, 25 9, 25 11 L11 19 L39 19 L25 11" stroke="var(--accent-bright)" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M14 19 L12 34 L38 34 L36 19" stroke="var(--accent-2)" stroke-width="1.5" fill="rgba(99,102,241,0.12)"/>
+        </g>
+        <line class="anim-scan" x1="58" y1="19" x2="102" y2="19" stroke="var(--accent-bright)" stroke-width="1.6"/>
+        <rect x="64" y="8" width="32" height="22" rx="4" stroke="var(--border-strong)" stroke-dasharray="3 2"/>
+      </svg>`
+    },
+    "qos-routing": {
+      label: "250-node routing",
+      svg: `<svg viewBox="0 0 110 38" fill="none">
+        <path class="anim-dash" d="M12 28 L38 11 L70 25 L98 10" stroke="var(--accent-bright)" stroke-width="1.8"/>
+        <path d="M12 28 L44 30 L70 25" stroke="var(--border-strong)" stroke-width="1.2"/>
+        <circle class="anim-pulse" cx="12" cy="28" r="4" fill="var(--accent)"/>
+        <circle class="anim-pulse" cx="38" cy="11" r="4" fill="var(--accent-bright)"/>
+        <circle class="anim-pulse" cx="70" cy="25" r="4" fill="var(--accent-2)"/>
+        <circle class="anim-pulse" cx="98" cy="10" r="4" fill="var(--accent-mint)"/>
+      </svg>`
+    },
+    "depression-ml": {
+      label: "0.86 recall · rf",
+      svg: `<svg viewBox="0 0 110 38" fill="none">
+        <path class="anim-dash" d="M8 29 Q24 27, 36 19 T68 12 T102 8" stroke="var(--accent-2)" stroke-width="2"/>
+        <rect x="14" y="24" width="8" height="10" rx="2" fill="rgba(6,182,212,0.35)"/>
+        <rect x="30" y="18" width="8" height="16" rx="2" fill="rgba(6,182,212,0.55)"/>
+        <rect x="46" y="12" width="8" height="22" rx="2" fill="rgba(99,102,241,0.65)"/>
+        <circle class="anim-pulse" cx="96" cy="9" r="3.5" fill="var(--accent-bright)"/>
+      </svg>`
+    },
+    "sleep-disorder": {
+      label: "gridsearch · 5-fold",
+      svg: `<svg viewBox="0 0 110 38" fill="none">
+        <path class="anim-dash" d="M6 21 L24 21 L31 9 L39 30 L47 16 L54 21 L78 21 L85 12 L93 26 L104 21" stroke="var(--accent-mint)" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle class="anim-pulse" cx="31" cy="9" r="3" fill="var(--accent-bright)"/>
+      </svg>`
+    },
+    "autonomous-vehicle": {
+      label: "sensor · avoidance",
+      svg: `<svg viewBox="0 0 110 38" fill="none">
+        <path class="anim-dash" d="M8 28 C34 28, 42 10, 68 10 C84 10, 92 22, 104 22" stroke="var(--accent-bright)" stroke-width="1.6"/>
+        <g class="anim-float">
+          <rect x="24" y="14" width="22" height="12" rx="4" stroke="var(--accent)" stroke-width="1.6" fill="rgba(6,182,212,0.16)"/>
+          <path d="M46 16 L60 11 M46 20 L62 20 M46 24 L60 29" stroke="var(--accent-mint)" stroke-width="1.2" opacity="0.8"/>
+        </g>
+      </svg>`
+    },
+    "cloud-bootcamp": {
+      label: "gke · ci/cd pods",
+      svg: `<svg viewBox="0 0 110 38" fill="none">
+        <g class="anim-float">
+          <rect x="12" y="11" width="18" height="16" rx="4" stroke="var(--accent)" stroke-width="1.5" fill="rgba(6,182,212,0.12)"/>
+          <rect x="44" y="9" width="20" height="18" rx="4" stroke="var(--accent-2)" stroke-width="1.5" fill="rgba(99,102,241,0.12)"/>
+          <rect x="78" y="11" width="18" height="16" rx="4" stroke="var(--accent-mint)" stroke-width="1.5" fill="rgba(13,148,136,0.12)"/>
+        </g>
+        <path class="anim-dash" d="M30 19 L44 19 M64 19 L78 19" stroke="var(--accent-bright)" stroke-width="1.6"/>
+      </svg>`
+    },
+    "stm32-drivers": {
+      label: "arm · hal · irq",
+      svg: `<svg viewBox="0 0 110 38" fill="none">
+        <rect x="34" y="9" width="26" height="20" rx="4" stroke="var(--accent)" stroke-width="1.6" fill="rgba(6,182,212,0.12)"/>
+        <path d="M26 14 H34 M26 19 H34 M26 24 H34 M60 14 H68 M60 19 H68 M60 24 H68" stroke="var(--accent-2)" stroke-width="1.5"/>
+        <circle class="anim-pulse" cx="47" cy="19" r="3.5" fill="var(--accent-bright)"/>
+        <path class="anim-dash" d="M74 19 H102" stroke="var(--accent-mint)" stroke-width="1.5"/>
+      </svg>`
+    },
+    "oop-assembler": {
+      label: "x86/x64 → hex",
+      svg: `<svg viewBox="0 0 110 38" fill="none">
+        <text x="8" y="23" font-family="monospace" font-size="11" fill="var(--accent)">MOV</text>
+        <path class="anim-dash" d="M36 19 H60" stroke="var(--accent-bright)" stroke-width="1.6"/>
+        <text x="64" y="23" font-family="monospace" font-size="11" fill="var(--accent-2)">0x89</text>
+      </svg>`
+    },
+    "maui-mobile": {
+      label: ".net maui · xaml",
+      svg: `<svg viewBox="0 0 110 38" fill="none">
+        <g class="anim-float">
+          <rect x="18" y="6" width="18" height="26" rx="4" stroke="var(--accent)" stroke-width="1.6" fill="rgba(6,182,212,0.1)"/>
+          <rect x="46" y="8" width="34" height="22" rx="4" stroke="var(--accent-2)" stroke-width="1.6" fill="rgba(99,102,241,0.1)"/>
+        </g>
+        <line x1="23" y1="27" x2="31" y2="27" stroke="var(--accent-bright)" stroke-width="1.5"/>
+      </svg>`
+    },
+    mizahverse: {
+      label: "community · vote",
+      svg: `<svg viewBox="0 0 110 38" fill="none">
+        <g class="anim-float">
+          <path d="M22 25 L30 13 L38 25 Z" stroke="var(--accent-bright)" stroke-width="1.6" fill="rgba(6,182,212,0.16)"/>
+          <rect x="48" y="11" width="44" height="16" rx="4" stroke="var(--accent-2)" stroke-width="1.4" fill="rgba(99,102,241,0.1)"/>
+        </g>
+      </svg>`
+    }
+  };
+  const v = visuals[projectId] || visuals.vton;
+  return `<div class="project-anim-bar" aria-hidden="true">${v.svg}<span class="anim-label">${v.label}</span></div>`;
+}
+
 /* Render Projects */
 function renderProjects() {
   const filtered =
@@ -630,6 +845,7 @@ function renderProjects() {
               <span class="project-cat">${copy.catLabel}</span>
               <span class="project-year">${project.year}</span>
             </div>
+            ${getProjectAnimHtml(project.id)}
             <h3 class="project-title">${copy.title}</h3>
             <p class="project-desc">${copy.summary}</p>
             <div class="project-highlight">${copy.highlight}</div>
@@ -738,6 +954,422 @@ document.querySelectorAll(".copy-email-btn").forEach((btn) => {
 });
 
 printBtn.addEventListener("click", () => window.print());
+const navCvBtn = document.getElementById("navCvBtn");
+if (navCvBtn) {
+  navCvBtn.addEventListener("click", () => window.print());
+}
+
+/* Scroll Progress Bar & Navbar Scroll-Spy */
+const scrollProgress = document.getElementById("scrollProgress");
+const sections = document.querySelectorAll("section[id]");
+window.addEventListener(
+  "scroll",
+  () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollProgress && docHeight > 0) {
+      scrollProgress.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+    }
+    let activeId = "";
+    sections.forEach((sec) => {
+      if (scrollTop >= sec.offsetTop - 160) activeId = sec.id;
+    });
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`);
+    });
+  },
+  { passive: true }
+);
+
+/* ==========================================================================
+   Live Interactive Technical Simulations (Kabin360 VTON, QoS Routing, Rover)
+   ========================================================================== */
+const simPaused = { vton: false, qos: false, rover: false };
+
+document.querySelectorAll(".sim-pause-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.pauseCanvas;
+    simPaused[key] = !simPaused[key];
+    btn.textContent = simPaused[key] ? i18n[currentLang]["sim.resume"] : i18n[currentLang]["sim.pause"];
+  });
+});
+
+/* 1) Kabin360 VTON Simulation: Clothing Hanger + Pose Landmarks + Fit Heatmap */
+(function initVtonSim() {
+  const canvas = document.getElementById("canvasVton");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let vtonSize = "M";
+  let hover = { x: -1, y: -1 };
+  let t = 0;
+
+  document.querySelectorAll("[data-vton-size]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      vtonSize = btn.dataset.vtonSize;
+      document.querySelectorAll("[data-vton-size]").forEach((b) => b.classList.toggle("active", b === btn));
+    });
+  });
+
+  canvas.addEventListener("mousemove", (e) => {
+    const r = canvas.getBoundingClientRect();
+    hover.x = ((e.clientX - r.left) / r.width) * canvas.width;
+    hover.y = ((e.clientY - r.top) / r.height) * canvas.height;
+  });
+  canvas.addEventListener("mouseleave", () => { hover.x = -1; hover.y = -1; });
+
+  const sizeConfig = {
+    S: { scale: 0.9, color: "#f472b6", glow: "rgba(244, 114, 182, 0.25)", label: "FIT: SNUG (S) · 88%" },
+    M: { scale: 1.0, color: "#22d3ee", glow: "rgba(34, 211, 238, 0.24)", label: "FIT: OPTIMAL (M) · 96%" },
+    L: { scale: 1.12, color: "#818cf8", glow: "rgba(129, 140, 248, 0.25)", label: "FIT: RELAXED (L) · 91%" }
+  };
+
+  function draw() {
+    if (!simPaused.vton) t += 0.022;
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    // Dark futuristic studio grid
+    ctx.fillStyle = "#081020";
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
+    ctx.lineWidth = 1;
+    for (let x = 28; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 28; y < h; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    const cfg = sizeConfig[vtonSize];
+    const cx = w * 0.5 + (hover.x > 0 ? (hover.x - w * 0.5) * 0.04 : 0);
+
+    // Top wardrobe rail + animated swaying clothing hanger
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(70, 58); ctx.lineTo(w - 70, 58); ctx.stroke();
+
+    const swing = Math.sin(t * 1.4) * 0.06;
+    ctx.save();
+    ctx.translate(cx, 58);
+    ctx.rotate(swing);
+    // Hanger hook & shoulders
+    ctx.strokeStyle = "#7dd3fc";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(0, 8, 7, Math.PI * 1.1, Math.PI * 2.15);
+    ctx.lineTo(0, 22);
+    ctx.lineTo(-56 * cfg.scale, 46);
+    ctx.lineTo(56 * cfg.scale, 46);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+
+    // Subtle 360° turntable ellipse at bottom
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.ellipse(cx, 355, 118, 22, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    const orbitX = cx + Math.cos(t * 1.1) * 118;
+    const orbitY = 355 + Math.sin(t * 1.1) * 22;
+    ctx.fillStyle = "#38bdf8";
+    ctx.beginPath(); ctx.arc(orbitX, orbitY, 4, 0, Math.PI * 2); ctx.fill();
+
+    // Futuristic garment silhouette (SegFormer mask + ANSUR scaling)
+    const drop = Math.sin(t * 0.9) * 5;
+    const gx = cx;
+    const gy = 114 + drop;
+    const sw = 68 * cfg.scale;
+    const bw = 54 * cfg.scale;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(gx - 22, gy);
+    ctx.quadraticCurveTo(gx, gy + 16, gx + 22, gy);
+    ctx.lineTo(gx + sw, gy + 18);
+    ctx.lineTo(gx + sw + 28, gy + 74);
+    ctx.lineTo(gx + sw - 4, gy + 88);
+    ctx.lineTo(gx + bw, gy + 58);
+    ctx.lineTo(gx + bw + 6, gy + 204);
+    ctx.lineTo(gx - bw - 6, gy + 204);
+    ctx.lineTo(gx - bw, gy + 58);
+    ctx.lineTo(gx - sw + 4, gy + 88);
+    ctx.lineTo(gx - sw - 28, gy + 74);
+    ctx.lineTo(gx - sw, gy + 18);
+    ctx.closePath();
+    ctx.fillStyle = cfg.glow;
+    ctx.fill();
+    ctx.strokeStyle = cfg.color;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+    ctx.restore();
+
+    // Fit Heatmap soft glowing zones (chest & waist)
+    const heatGrad = ctx.createRadialGradient(gx, gy + 85, 8, gx, gy + 85, 75 * cfg.scale);
+    heatGrad.addColorStop(0, cfg.color + "55");
+    heatGrad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = heatGrad;
+    ctx.beginPath(); ctx.arc(gx, gy + 85, 75 * cfg.scale, 0, Math.PI * 2); ctx.fill();
+
+    // Animated SegFormer laser scanline
+    const scanY = gy + ((Math.sin(t * 1.8) + 1) * 0.5) * 200;
+    const scanGrad = ctx.createLinearGradient(gx - 120, scanY, gx + 120, scanY);
+    scanGrad.addColorStop(0, "rgba(34,211,238,0)");
+    scanGrad.addColorStop(0.5, "rgba(34,211,238,0.95)");
+    scanGrad.addColorStop(1, "rgba(34,211,238,0)");
+    ctx.strokeStyle = scanGrad;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(gx - 120, scanY); ctx.lineTo(gx + 120, scanY); ctx.stroke();
+
+    // MediaPipe pose skeleton landmarks
+    const joints = [
+      [gx - sw * 0.78, gy + 22], [gx + sw * 0.78, gy + 22],
+      [gx - bw * 0.72, gy + 135], [gx + bw * 0.72, gy + 135],
+      [gx, gy + 65]
+    ];
+    ctx.strokeStyle = "rgba(125, 211, 252, 0.45)";
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(joints[0][0], joints[0][1]); ctx.lineTo(joints[1][0], joints[1][1]);
+    ctx.lineTo(joints[3][0], joints[3][1]); ctx.lineTo(joints[2][0], joints[2][1]);
+    ctx.closePath(); ctx.stroke();
+    ctx.setLineDash([]);
+
+    joints.forEach(([jx, jy], idx) => {
+      const pulse = 4 + Math.sin(t * 3 + idx) * 1.4;
+      ctx.fillStyle = "#e0f2fe";
+      ctx.beginPath(); ctx.arc(jx, jy, pulse, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = cfg.color;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(jx, jy, pulse + 4, 0, Math.PI * 2); ctx.stroke();
+    });
+
+    // Live telemetry pill
+    ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
+    ctx.strokeStyle = cfg.color;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(18, 336, 198, 28, 8);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "11px 'JetBrains Mono', monospace";
+    ctx.fillText(cfg.label, 30, 354);
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* 2) Intelligent QoS Routing Topology Simulation */
+(function initQosSim() {
+  const canvas = document.getElementById("canvasQos");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let algo = "qlearning";
+  let hover = { x: -1, y: -1 };
+  let t = 0;
+
+  document.querySelectorAll("[data-qos-algo]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      algo = btn.dataset.qosAlgo;
+      document.querySelectorAll("[data-qos-algo]").forEach((b) => b.classList.toggle("active", b === btn));
+    });
+  });
+
+  canvas.addEventListener("mousemove", (e) => {
+    const r = canvas.getBoundingClientRect();
+    hover.x = ((e.clientX - r.left) / r.width) * canvas.width;
+    hover.y = ((e.clientY - r.top) / r.height) * canvas.height;
+  });
+  canvas.addEventListener("mouseleave", () => { hover.x = -1; hover.y = -1; });
+
+  const nodes = [
+    { x: 75, y: 210, id: "SRC" }, { x: 175, y: 115, id: "N1" }, { x: 185, y: 295, id: "N2" },
+    { x: 285, y: 195, id: "N3" }, { x: 300, y: 95, id: "N4" }, { x: 315, y: 315, id: "N5" },
+    { x: 405, y: 145, id: "N6" }, { x: 415, y: 265, id: "N7" }, { x: 495, y: 205, id: "DST" }
+  ];
+  const edges = [[0,1],[0,2],[0,3],[1,3],[1,4],[2,3],[2,5],[3,4],[3,6],[3,7],[4,6],[5,7],[6,7],[6,8],[7,8]];
+  const routes = {
+    qlearning: { path: [0, 1, 4, 6, 8], color: "#38bdf8", stats: "Q-LEARN · 14.2ms · SEC 98%" },
+    ga:        { path: [0, 3, 6, 8],    color: "#2dd4bf", stats: "GA PARETO · 11.8ms · COST LOW" },
+    sarsa:     { path: [0, 2, 5, 7, 8], color: "#a78bfa", stats: "SARSA · 16.4ms · SEC 99%" }
+  };
+
+  function draw() {
+    if (!simPaused.qos) t += 0.014;
+    const w = canvas.width, h = canvas.height;
+    ctx.fillStyle = "#081020";
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle grid
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.07)";
+    ctx.lineWidth = 1;
+    for (let x = 28; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 28; y < h; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    // Background edges
+    edges.forEach(([a, b]) => {
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(nodes[a].x, nodes[a].y); ctx.lineTo(nodes[b].x, nodes[b].y); ctx.stroke();
+    });
+
+    // Active optimal path
+    const r = routes[algo];
+    ctx.strokeStyle = r.color;
+    ctx.lineWidth = 3;
+    ctx.shadowColor = r.color;
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    r.path.forEach((ni, i) => {
+      if (i === 0) ctx.moveTo(nodes[ni].x, nodes[ni].y);
+      else ctx.lineTo(nodes[ni].x, nodes[ni].y);
+    });
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Animated packets flowing along path
+    const segs = r.path.length - 1;
+    for (let p = 0; p < 3; p++) {
+      const prog = ((t + p / 3) % 1) * segs;
+      const idx = Math.floor(prog);
+      const frac = prog - idx;
+      const nA = nodes[r.path[idx]];
+      const nB = nodes[r.path[Math.min(idx + 1, segs)]];
+      const px = nA.x + (nB.x - nA.x) * frac;
+      const py = nA.y + (nB.y - nA.y) * frac;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = r.color;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // Nodes
+    nodes.forEach((n, idx) => {
+      const onPath = r.path.includes(idx);
+      const isHover = Math.hypot(hover.x - n.x, hover.y - n.y) < 22;
+      ctx.fillStyle = onPath ? r.color : "#334155";
+      ctx.beginPath(); ctx.arc(n.x, n.y, isHover ? 11 : onPath ? 8 : 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "10px 'JetBrains Mono', monospace";
+      ctx.fillText(n.id, n.x - 10, n.y - 14);
+    });
+
+    // Live stats badge
+    ctx.fillStyle = "rgba(15, 23, 42, 0.84)";
+    ctx.strokeStyle = r.color;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(18, 336, 238, 28, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "11px 'JetBrains Mono', monospace";
+    ctx.fillText(r.stats, 30, 354);
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* 3) Autonomous Vehicle Line Following & Obstacle Avoidance Simulation */
+(function initRoverSim() {
+  const canvas = document.getElementById("canvasRover");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  let obstacle = { x: 325, y: 195 };
+  let t = 0;
+
+  canvas.addEventListener("mousemove", (e) => {
+    const r = canvas.getBoundingClientRect();
+    obstacle.x = ((e.clientX - r.left) / r.width) * canvas.width;
+    obstacle.y = ((e.clientY - r.top) / r.height) * canvas.height;
+  });
+
+  function trackPoint(s) {
+    const x = 60 + s * 440;
+    const baseY = 205 + Math.sin(s * Math.PI * 2) * 58;
+    const dist = Math.hypot(x - obstacle.x, baseY - obstacle.y);
+    const avoid = dist < 90 ? -Math.cos((dist / 90) * Math.PI * 0.5) * 62 * (baseY >= obstacle.y ? -1 : 1) : 0;
+    return { x, y: baseY + avoid, dist };
+  }
+
+  function draw() {
+    if (!simPaused.rover) t = (t + 0.0045) % 1;
+    const w = canvas.width, h = canvas.height;
+    ctx.fillStyle = "#081020";
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = "rgba(45, 212, 191, 0.07)";
+    ctx.lineWidth = 1;
+    for (let x = 28; x < w; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 28; y < h; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    // Reference black/slate track line
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+    ctx.lineWidth = 6;
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const s = i / 80;
+      const x = 60 + s * 440;
+      const y = 205 + Math.sin(s * Math.PI * 2) * 58;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Computed smooth avoidance trajectory
+    ctx.strokeStyle = "#2dd4bf";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const pt = trackPoint(i / 80);
+      if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+    }
+    ctx.stroke();
+
+    // Obstacle block
+    ctx.fillStyle = "rgba(244, 63, 94, 0.22)";
+    ctx.strokeStyle = "#fb7185";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(obstacle.x, obstacle.y, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fda4af";
+    ctx.font = "9px 'JetBrains Mono', monospace";
+    ctx.fillText("OBS", obstacle.x - 9, obstacle.y + 3);
+
+    // Vehicle + ultrasonic sensor cone
+    const p1 = trackPoint(t);
+    const p2 = trackPoint(Math.min(0.999, t + 0.015));
+    const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+
+    ctx.save();
+    ctx.translate(p1.x, p1.y);
+    ctx.rotate(angle);
+    // Ultrasonic radar cone
+    const coneGrad = ctx.createRadialGradient(16, 0, 2, 16, 0, 80);
+    coneGrad.addColorStop(0, "rgba(45, 212, 191, 0.38)");
+    coneGrad.addColorStop(1, "rgba(45, 212, 191, 0)");
+    ctx.fillStyle = coneGrad;
+    ctx.beginPath(); ctx.moveTo(14, 0); ctx.arc(14, 0, 80, -0.45, 0.45); ctx.closePath(); ctx.fill();
+
+    // Rover chassis
+    ctx.fillStyle = "#0ea5e9";
+    ctx.strokeStyle = "#e0f2fe";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.roundRect(-16, -10, 32, 20, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#2dd4bf";
+    ctx.beginPath(); ctx.arc(12, 0, 3, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // Telemetry badge
+    const avoiding = p1.dist < 95;
+    ctx.fillStyle = "rgba(15, 23, 42, 0.84)";
+    ctx.strokeStyle = avoiding ? "#fb7185" : "#2dd4bf";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(18, 336, 224, 28, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "11px 'JetBrains Mono', monospace";
+    ctx.fillText(avoiding ? "MODE: OBSTACLE AVOIDANCE" : "MODE: LINE TRACKING (PID)", 30, 354);
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
 
 /* Scroll Reveal */
 const observer = new IntersectionObserver(
