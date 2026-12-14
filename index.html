@@ -103,7 +103,7 @@
 
           <div class="hero-cta">
             <a href="#showcase" class="btn btn-primary">
-              <span data-i18n="hero.ctaProjects">Explore Interactive Work</span>
+              <span data-i18n="hero.ctaProjects">View Projects</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M5 12h14m-7-7 7 7-7 7"></path>
               </svg>
@@ -195,17 +195,17 @@
     <section class="section showcase-section" id="showcase">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="showcase.eyebrow">01 / Interactive Case Studies</span>
-          <h2 class="section-title" data-i18n="showcase.title">Flagship Systems in Motion</h2>
+          <span class="eyebrow" data-i18n="showcase.eyebrow">01 / Selected Work</span>
+          <h2 class="section-title" data-i18n="showcase.title">Featured Projects</h2>
           <p class="section-desc" data-i18n="showcase.desc">
-            Hover or interact with the live technical simulations below to explore how each system works under the hood.
+            Core engineering systems and architectural highlights.
           </p>
         </div>
 
-        <!-- Case Study 1: Kabin360 VTON (Visual Hanging Garment Rail + Dark 3D Glowing SegFormer Heatmap) -->
+        <!-- Case Study 1: Kabin360 VTON (Minimal Glowing Hanger Silhouette Rack + Dark 3D SegFormer Heatmap) -->
         <article class="case-split reveal">
           <div class="case-visual vton-hybrid">
-            <!-- Visual Hanging Garment Rail Selector (Click any hanging garment!) -->
+            <!-- Minimal Glowing SVG Hanger Rack (T-Shirt / Jacket / Skirt / Dress) -->
             <div class="dark-rail-wrap">
               <div class="dark-rail-top">
                 <div class="sim-size-pills" role="group" aria-label="Try-on size selector">
@@ -216,26 +216,32 @@
                 <button type="button" class="sim-pause-btn" data-pause-canvas="vton" data-i18n="sim.pause">Pause</button>
               </div>
               <div class="dark-rail-bar" aria-hidden="true"></div>
-              <div class="dark-rail-items" id="darkRailItems" role="group" aria-label="Select garment from hanging rack">
-                <button type="button" class="dark-rail-btn active" data-vton-type="jacket" aria-label="Blazer">
+              <div class="dark-rail-items dark-rail-4" id="darkRailItems" role="group" aria-label="Select garment from hanging rack">
+                <button type="button" class="dark-rail-btn active" data-vton-type="tshirt" aria-label="T-Shirt" title="T-Shirt">
                   <span class="dark-hook" aria-hidden="true"></span>
-                  <img src="assets/garments/blazer.png" alt="Blazer" />
+                  <svg class="rail-svg" viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M22 8 Q32 15 42 8 L54 16 L48 28 L42 24 L42 50 L22 50 L22 24 L16 28 L10 16 Z"/>
+                  </svg>
                 </button>
-                <button type="button" class="dark-rail-btn" data-vton-type="tshirt" aria-label="Tech Jacket">
+                <button type="button" class="dark-rail-btn" data-vton-type="jacket" aria-label="Jacket" title="Jacket">
                   <span class="dark-hook" aria-hidden="true"></span>
-                  <img src="assets/garments/tech_jacket.png" alt="Tech Jacket" />
+                  <svg class="rail-svg" viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M22 7 L32 17 L42 7 L54 15 L58 46 L48 48 L44 25 L44 51 L20 51 L20 25 L16 48 L6 46 L10 15 Z"/>
+                    <line x1="32" y1="17" x2="32" y2="51"/>
+                  </svg>
                 </button>
-                <button type="button" class="dark-rail-btn" data-vton-type="knit" aria-label="Knit Sweater">
+                <button type="button" class="dark-rail-btn" data-vton-type="skirt" aria-label="Skirt" title="Skirt">
                   <span class="dark-hook" aria-hidden="true"></span>
-                  <img src="assets/garments/knit_sweater.png" alt="Knit Sweater" />
+                  <svg class="rail-svg" viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M21 12 L43 12 L52 50 Q32 54 12 50 Z"/>
+                    <line x1="21" y1="17" x2="43" y2="17"/>
+                  </svg>
                 </button>
-                <button type="button" class="dark-rail-btn" data-vton-type="trench" aria-label="Trench Coat">
+                <button type="button" class="dark-rail-btn" data-vton-type="dress" aria-label="Dress" title="Dress">
                   <span class="dark-hook" aria-hidden="true"></span>
-                  <img src="assets/garments/trench_coat.png" alt="Trench Coat" />
-                </button>
-                <button type="button" class="dark-rail-btn" data-vton-type="dress" aria-label="Midi Dress">
-                  <span class="dark-hook" aria-hidden="true"></span>
-                  <img src="assets/garments/emerald_dress.png" alt="Midi Dress" />
+                  <svg class="rail-svg" viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M24 7 Q32 13 40 7 L46 15 L40 24 L41 28 L52 52 Q32 56 12 52 L23 28 L24 24 L18 15 Z"/>
+                  </svg>
                 </button>
               </div>
             </div>

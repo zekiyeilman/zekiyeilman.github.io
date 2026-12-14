@@ -16,12 +16,12 @@ const i18n = {
     "hero.role": "Computer Engineering Student building AI, Cloud-Native & Embedded Systems.",
     "hero.lead":
       "Final-year Computer Engineering student at Bartın University (B.Sc., 2023–2027). I engineer end-to-end systems spanning computer vision, machine learning, Kubernetes/GKE microservices, intelligent network optimization, and STM32/ESP32 embedded software.",
-    "hero.ctaProjects": "Explore Interactive Work",
+    "hero.ctaProjects": "View Projects",
     "hero.ctaContact": "Get in Touch",
-    "showcase.eyebrow": "01 / Interactive Case Studies",
-    "showcase.title": "Flagship Systems in Motion",
+    "showcase.eyebrow": "01 / Selected Work",
+    "showcase.title": "Featured Projects",
     "showcase.desc":
-      "Hover or interact with the live technical simulations below to explore how each system works under the hood.",
+      "Core engineering systems and architectural highlights.",
     "sim.pause": "Pause",
     "sim.resume": "Resume",
     "showcase.contrib": "Technical contribution",
@@ -180,12 +180,12 @@ const i18n = {
     "hero.role": "Yapay Zeka, Bulut Tabanlı Sistemler ve Gömülü Yazılım geliştiren Bilgisayar Mühendisliği Öğrencisi.",
     "hero.lead":
       "Bartın Üniversitesi Bilgisayar Mühendisliği son sınıf öğrencisiyim (2023–2027). Bilgisayarlı görü, makine öğrenmesi, Kubernetes/GKE mikroservis mimarileri, akıllı ağ optimizasyonu ve STM32/ESP32 gömülü sistemleri alanında uçtan uca mühendislik projeleri geliştiriyorum.",
-    "hero.ctaProjects": "Etkileşimli Projeleri İncele",
+    "hero.ctaProjects": "Projelerimi İncele",
     "hero.ctaContact": "İletişime Geç",
-    "showcase.eyebrow": "01 / Etkileşimli Proje Vitrini",
-    "showcase.title": "Canlı Mühendislik Simülasyonları",
+    "showcase.eyebrow": "01 / Seçilmiş Projeler",
+    "showcase.title": "Öne Çıkan Projeler",
     "showcase.desc":
-      "Her sistemin perde arkasında nasıl çalıştığını görmek için aşağıdaki canlı simülasyonların üzerinde imleci gezdirebilir veya modları değiştirebilirsin.",
+      "Geliştirdiğim temel sistemler ve mimari detayları.",
     "sim.pause": "Duraklat",
     "sim.resume": "Devam et",
     "showcase.contrib": "Teknik katkım",
@@ -1003,18 +1003,17 @@ document.querySelectorAll(".sim-pause-btn").forEach((btn) => {
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
 
-  const types = ["jacket", "tshirt", "knit", "trench", "dress"];
-  let activeType = "jacket";
+  const types = ["tshirt", "jacket", "skirt", "dress"];
+  let activeType = "tshirt";
   let vtonSize = "M";
   let hover = { x: -1, y: -1 };
   let t = 0;
 
   const typeMeta = {
-    jacket: { tag: "WOOL_BLAZER", zoneA: "SHOULDER", zoneB: "WAIST",   confA: "0.98", confB: "0.96", shape: "jacket" },
-    tshirt: { tag: "TECH_JACKET", zoneA: "SHOULDER", zoneB: "SLEEVE",  confA: "0.97", confB: "0.95", shape: "tshirt" },
-    knit:   { tag: "MERINO_KNIT", zoneA: "CHEST",    zoneB: "HEM",     confA: "0.98", confB: "0.95", shape: "tshirt" },
-    trench: { tag: "SAND_TRENCH", zoneA: "SHOULDER", zoneB: "BELT",    confA: "0.97", confB: "0.94", shape: "dress"  },
-    dress:  { tag: "MIDI_DRESS",  zoneA: "BODICE",   zoneB: "DRAPE",   confA: "0.98", confB: "0.96", shape: "dress"  }
+    tshirt: { tag: "UPPER_TEE",    zoneA: "SHOULDER", zoneB: "WAIST",   confA: "0.98", confB: "0.96", shape: "tshirt" },
+    jacket: { tag: "OUTER_JACKET", zoneA: "SHOULDER", zoneB: "SLEEVE",  confA: "0.97", confB: "0.95", shape: "jacket" },
+    skirt:  { tag: "LOWER_SKIRT",  zoneA: "WAIST",    zoneB: "HIP_HEM", confA: "0.97", confB: "0.94", shape: "skirt"  },
+    dress:  { tag: "FULL_DRESS",   zoneA: "BODICE",   zoneB: "DRAPE",   confA: "0.98", confB: "0.95", shape: "dress"  }
   };
 
   const sizeConfig = {
