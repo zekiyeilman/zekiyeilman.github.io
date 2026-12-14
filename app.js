@@ -1028,12 +1028,11 @@ document.querySelectorAll(".sim-pause-btn").forEach((btn) => {
   if (!track || !stageImg) return;
 
   const rackGarments = [
-    { img: "assets/garments/g1_dress.png",      en: "Flared Mini Dress",     tr: "Kısa Kollu Kloş Elbise" },
-    { img: "assets/garments/g2_sweatshirt.png", en: "Oversize Sweatshirt",   tr: "Oversize Sweatshirt" },
-    { img: "assets/garments/g3_jacket.png",     en: "Zip Track Jacket",      tr: "Fermuarlı Hırka" },
-    { img: "assets/garments/g4_skirt.png",      en: "Pleated Twill Skirt",   tr: "Kemerli Pileli Etek" },
-    { img: "assets/garments/g5_olive.png",      en: "Cotton Shirt Dress",    tr: "Uzun Kollu Elbise" },
-    { img: "assets/garments/g6_pullover.png",   en: "Half-Zip Knit Top",     tr: "Yarım Fermuarlı Kazak" }
+    { img: "assets/garments/blazer.png",        en: "Architectural Blazer",   tr: "Mimari Yün Blazer" },
+    { img: "assets/garments/tech_jacket.png",   en: "Ice-Silver Tech Jacket", tr: "Buz Gümüşü Teknik Ceket" },
+    { img: "assets/garments/knit_sweater.png",  en: "Merino Mock-Neck Knit",  tr: "Merinos Balıkçı Kazak" },
+    { img: "assets/garments/trench_coat.png",   en: "Tailored Sand Trench",   tr: "Kemerli Kum Trençkot" },
+    { img: "assets/garments/emerald_dress.png", en: "Emerald Pleated Dress",  tr: "Zümrüt Pileli Elbise" }
   ];
 
   const fitPresets = {
@@ -1069,7 +1068,7 @@ document.querySelectorAll(".sim-pause-btn").forEach((btn) => {
     }
   };
 
-  let activeIdx = 2;
+  let activeIdx = 0;
   let activeSize = "M";
 
   function renderRail() {
