@@ -1731,21 +1731,28 @@ button {
   filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.16));
 }
 
-.stage-heatmap-overlay {
+.fit-pins {
   position: absolute;
-  inset: 0.9rem;
-  z-index: 2;
+  inset: 0;
+  z-index: 3;
   pointer-events: none;
-  mix-blend-mode: multiply;
-  opacity: 0.72;
-  transition: background 0.4s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: contain;
-  mask-size: contain;
 }
+
+.fit-pin {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28), 0 2px 6px rgba(15, 23, 42, 0.25);
+  transform: translate(-50%, -50%);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pin-shoulder { top: 26%; left: 32%; }
+.pin-chest    { top: 44%; left: 50%; }
+.pin-waist    { top: 68%; left: 56%; }
 
 .stage-scanline {
   position: absolute;

@@ -1016,7 +1016,9 @@ document.querySelectorAll(".sim-pause-btn").forEach((btn) => {
   const track = document.getElementById("boutiqueRailTrack");
   const container = document.getElementById("vtonBoutique");
   const stageImg = document.getElementById("stageGarmentImg");
-  const heatmapOverlay = document.getElementById("stageHeatmapOverlay");
+  const pinShoulder = document.getElementById("pinShoulder");
+  const pinChest = document.getElementById("pinChest");
+  const pinWaist = document.getElementById("pinWaist");
   const itemNameEl = document.getElementById("stageItemName");
   const scorePillEl = document.getElementById("stageScorePill");
   const shVal = document.getElementById("fitShoulderVal");
@@ -1104,10 +1106,14 @@ document.querySelectorAll(".sim-pause-btn").forEach((btn) => {
     stageImg.alt = g[lang];
     stageImg.style.transform = `scale(${p.scale})`;
 
-    heatmapOverlay.style.background = p.gradient;
-    heatmapOverlay.style.webkitMaskImage = `url('${g.img}')`;
-    heatmapOverlay.style.maskImage = `url('${g.img}')`;
-    heatmapOverlay.style.transform = `scale(${p.scale})`;
+    function stylePin(el, col) {
+      if (!el) return;
+      el.style.backgroundColor = col;
+      el.style.boxShadow = `0 0 0 5px ${col}44, 0 2px 6px rgba(15, 23, 42, 0.25)`;
+    }
+    stylePin(pinShoulder, p.sh.col);
+    stylePin(pinChest, p.ch.col);
+    stylePin(pinWaist, p.wa.col);
 
     itemNameEl.textContent = g[lang];
     scorePillEl.textContent = p.score[lang];
