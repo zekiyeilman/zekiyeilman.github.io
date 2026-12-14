@@ -1895,6 +1895,12 @@ button {
   pointer-events: auto;
 }
 
+.sim-right-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .sim-size-pills {
   display: inline-flex;
   gap: 3px;

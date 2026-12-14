@@ -26,16 +26,13 @@ const i18n = {
     "sim.resume": "Resume",
     "showcase.contrib": "Technical contribution",
     "showcase.outcome": "Outcome",
-    "showcase.wardrobe": "Kabin360 · Wardrobe",
-    "fit.shoulder": "Shoulder",
-    "fit.chest": "Chest",
-    "fit.waist": "Waist / Drape",
-    "fit.tight": "Tight",
-    "fit.ideal": "Ideal",
-    "fit.loose": "Loose",
-    "showcase.vtonBadge": "sliding rack · thermal fit heatmap",
+    "vton.tshirt": "T-Shirt",
+    "vton.jacket": "Jacket",
+    "vton.skirt": "Skirt",
+    "vton.dress": "Dress",
+    "showcase.vtonBadge": "SegFormer 3D mesh & fit heatmap",
     "showcase.vtonCaption":
-      "Select any garment from the sliding wardrobe rail to inspect its real-time thermal fit heatmap across S / M / L sizes.",
+      "Pick T-Shirt, Jacket, Skirt, or Dress from the rack and switch S / M / L to inspect the live 3D SegFormer mesh & thermal fit heatmap.",
     "showcase.vtonTitle": "Kabin360 — Size-Aware VTON",
     "showcase.vtonSub": "AI-powered 360° virtual try-on & 3D mannequin platform",
     "showcase.vtonIntro":
@@ -197,16 +194,13 @@ const i18n = {
     "sim.resume": "Devam et",
     "showcase.contrib": "Teknik katkım",
     "showcase.outcome": "Ortaya çıkan",
-    "showcase.wardrobe": "Kabin360 · Gardırop",
-    "fit.shoulder": "Omuz",
-    "fit.chest": "Göğüs",
-    "fit.waist": "Bel / Döküm",
-    "fit.tight": "Dar",
-    "fit.ideal": "İdeal",
-    "fit.loose": "Bol",
-    "showcase.vtonBadge": "kayan askılık · termal beden ısı haritası",
+    "vton.tshirt": "Tişört",
+    "vton.jacket": "Ceket",
+    "vton.skirt": "Etek",
+    "vton.dress": "Elbise",
+    "showcase.vtonBadge": "SegFormer 3B ağ & termal ısı haritası",
     "showcase.vtonCaption":
-      "Kayan gardırop askılığından istediğin kıyafete tıkla; S / M / L bedenlerine göre gerçek zamanlı termal darlık/bolluk ısı haritasını incele.",
+      "Üstten Tişört, Ceket, Etek veya Elbise seçip S / M / L bedenlerine göre canlı 3B SegFormer ağı ve darlık/bolluk ısı haritasını incele.",
     "showcase.vtonTitle": "Kabin360 — Beden Duyarlı VTON",
     "showcase.vtonSub": "Yapay zeka destekli 360° sanal giydirme ve 3B manken platformu",
     "showcase.vtonIntro":
@@ -1011,162 +1005,284 @@ document.querySelectorAll(".sim-pause-btn").forEach((btn) => {
   });
 });
 
-/* 1) Kabin360 Real Photographic Boutique Sliding Rail + Pixel-Masked Thermal Fit Heatmap */
-(function initVtonBoutique() {
-  const track = document.getElementById("boutiqueRailTrack");
-  const container = document.getElementById("vtonBoutique");
-  const stageImg = document.getElementById("stageGarmentImg");
-  const pinShoulder = document.getElementById("pinShoulder");
-  const pinChest = document.getElementById("pinChest");
-  const pinWaist = document.getElementById("pinWaist");
-  const itemNameEl = document.getElementById("stageItemName");
-  const scorePillEl = document.getElementById("stageScorePill");
-  const shVal = document.getElementById("fitShoulderVal");
-  const chVal = document.getElementById("fitChestVal");
-  const waVal = document.getElementById("fitWaistVal");
-  const shBar = document.getElementById("fitShoulderBar");
-  const chBar = document.getElementById("fitChestBar");
-  const waBar = document.getElementById("fitWaistBar");
-  if (!track || !stageImg) return;
+/* 1) Kabin360 VTON Simulation: Dark Futuristic 3D Heatmap Mesh + Interactive Garment Rack Selector (T-Shirt / Jacket / Skirt / Dress) */
+(function initVtonSim() {
+  const canvas = document.getElementById("canvasVton");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
 
-  const rackGarments = [
-    { img: "assets/garments/blazer.png",        en: "Architectural Blazer",   tr: "Mimari Yün Blazer" },
-    { img: "assets/garments/tech_jacket.png",   en: "Ice-Silver Tech Jacket", tr: "Buz Gümüşü Teknik Ceket" },
-    { img: "assets/garments/knit_sweater.png",  en: "Merino Mock-Neck Knit",  tr: "Merinos Balıkçı Kazak" },
-    { img: "assets/garments/trench_coat.png",   en: "Tailored Sand Trench",   tr: "Kemerli Kum Trençkot" },
-    { img: "assets/garments/emerald_dress.png", en: "Emerald Pleated Dress",  tr: "Zümrüt Pileli Elbise" }
-  ];
+  const types = ["tshirt", "jacket", "skirt", "dress"];
+  let activeType = "tshirt";
+  let vtonSize = "M";
+  let hover = { x: -1, y: -1 };
+  let t = 0;
 
-  const fitPresets = {
+  const typeMeta = {
+    tshirt: { tag: "UPPER_TEE",    zoneA: "SHOULDER", zoneB: "WAIST",   confA: "0.98", confB: "0.96" },
+    jacket: { tag: "OUTER_JACKET", zoneA: "SHOULDER", zoneB: "SLEEVE",  confA: "0.97", confB: "0.95" },
+    skirt:  { tag: "LOWER_SKIRT",  zoneA: "WAIST",    zoneB: "HIP_HEM", confA: "0.97", confB: "0.94" },
+    dress:  { tag: "FULL_DRESS",   zoneA: "BODICE",   zoneB: "DRAPE",   confA: "0.98", confB: "0.95" }
+  };
+
+  const sizeConfig = {
     S: {
-      scale: 0.94,
-      score: { en: "86% SNUG", tr: "%86 DAR" },
-      pillBg: "rgba(244, 63, 94, 0.14)",
-      pillCol: "#be123c",
-      gradient: "radial-gradient(ellipse at 50% 24%, rgba(244,63,94,0.78) 0%, rgba(251,146,60,0.62) 38%, rgba(16,185,129,0.32) 72%, rgba(56,189,248,0.18) 100%)",
-      sh: { pct: 90, col: "#f43f5e", en: "-1.4 cm · Tight", tr: "-1.4 cm · Dar" },
-      ch: { pct: 78, col: "#fb923c", en: "-0.7 cm · Snug",  tr: "-0.7 cm · Sıkı" },
-      wa: { pct: 52, col: "#10b981", en: "+0.3 cm · Ideal", tr: "+0.3 cm · İdeal" }
+      scale: 0.92,
+      primary: "#fb7185",
+      secondary: "#fb923c",
+      heatCore: "rgba(244, 63, 94, 0.48)",
+      heatMid: "rgba(251, 146, 60, 0.28)",
+      label: "SIZE S · TIGHT (-1.2cm) · FIT 87%"
     },
     M: {
       scale: 1.0,
-      score: { en: "97% IDEAL", tr: "%97 İDEAL" },
-      pillBg: "rgba(16, 185, 129, 0.14)",
-      pillCol: "#047857",
-      gradient: "radial-gradient(ellipse at 50% 35%, rgba(16,185,129,0.68) 0%, rgba(34,211,238,0.52) 48%, rgba(56,189,248,0.36) 85%, rgba(99,102,241,0.22) 100%)",
-      sh: { pct: 54, col: "#10b981", en: "+0.3 cm · Ideal",   tr: "+0.3 cm · İdeal" },
-      ch: { pct: 50, col: "#06b6d4", en: "+0.6 cm · Ideal",   tr: "+0.6 cm · İdeal" },
-      wa: { pct: 44, col: "#38bdf8", en: "+1.1 cm · Comfort", tr: "+1.1 cm · Rahat" }
+      primary: "#22d3ee",
+      secondary: "#10b981",
+      heatCore: "rgba(16, 185, 129, 0.42)",
+      heatMid: "rgba(34, 211, 238, 0.26)",
+      label: "SIZE M · OPTIMAL DRAPE · FIT 97%"
     },
     L: {
-      scale: 1.06,
-      score: { en: "91% RELAXED", tr: "%91 RAHAT" },
-      pillBg: "rgba(99, 102, 241, 0.14)",
-      pillCol: "#4338ca",
-      gradient: "radial-gradient(ellipse at 50% 45%, rgba(56,189,248,0.58) 0%, rgba(99,102,241,0.62) 55%, rgba(79,70,229,0.45) 100%)",
-      sh: { pct: 32, col: "#38bdf8", en: "+1.8 cm · Relaxed", tr: "+1.8 cm · Rahat" },
-      ch: { pct: 26, col: "#60a5fa", en: "+2.4 cm · Loose",   tr: "+2.4 cm · Bol" },
-      wa: { pct: 18, col: "#818cf8", en: "+3.2 cm · Draped",  tr: "+3.2 cm · Dökümlü" }
+      scale: 1.09,
+      primary: "#818cf8",
+      secondary: "#38bdf8",
+      heatCore: "rgba(99, 102, 241, 0.42)",
+      heatMid: "rgba(56, 189, 248, 0.24)",
+      label: "SIZE L · RELAXED (+2.4cm) · FIT 92%"
     }
   };
 
-  let activeIdx = 0;
-  let activeSize = "M";
-
-  function renderRail() {
-    track.innerHTML = rackGarments
-      .map(
-        (g, idx) => `
-        <button type="button" class="rail-item ${idx === activeIdx ? "active" : ""}" data-idx="${idx}">
-          <span class="rail-hook" aria-hidden="true"></span>
-          <span class="rail-img-frame"><img src="${g.img}" alt="${g[currentLang]}" loading="lazy" /></span>
-          <span class="rail-name">${g[currentLang]}</span>
-        </button>`
-      )
-      .join("");
-
-    track.querySelectorAll(".rail-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeIdx = Number(btn.dataset.idx);
-        updateStage();
-      });
-    });
-
-    // Smoothly slide rail so selected item stays centered in view
-    const shift = Math.max(0, activeIdx - 2) * 102;
-    track.style.transform = `translateX(-${Math.min(shift, 220)}px)`;
-  }
-
-  function updateStage() {
-    const g = rackGarments[activeIdx];
-    const p = fitPresets[activeSize];
-    const lang = currentLang === "tr" ? "tr" : "en";
-
-    stageImg.src = g.img;
-    stageImg.alt = g[lang];
-    stageImg.style.transform = `scale(${p.scale})`;
-
-    function stylePin(el, col) {
-      if (!el) return;
-      el.style.backgroundColor = col;
-      el.style.boxShadow = `0 0 0 5px ${col}44, 0 2px 6px rgba(15, 23, 42, 0.25)`;
-    }
-    stylePin(pinShoulder, p.sh.col);
-    stylePin(pinChest, p.ch.col);
-    stylePin(pinWaist, p.wa.col);
-
-    itemNameEl.textContent = g[lang];
-    scorePillEl.textContent = p.score[lang];
-    scorePillEl.style.background = p.pillBg;
-    scorePillEl.style.color = p.pillCol;
-
-    shVal.textContent = p.sh[lang];
-    chVal.textContent = p.ch[lang];
-    waVal.textContent = p.wa[lang];
-
-    shBar.style.width = `${p.sh.pct}%`;
-    shBar.style.backgroundColor = p.sh.col;
-    chBar.style.width = `${p.ch.pct}%`;
-    chBar.style.backgroundColor = p.ch.col;
-    waBar.style.width = `${p.wa.pct}%`;
-    waBar.style.backgroundColor = p.wa.col;
-
-    renderRail();
-  }
-
-  document.querySelectorAll("[data-vton-size]").forEach((btn) => {
+  document.querySelectorAll("[data-vton-type]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      activeSize = btn.dataset.vtonSize;
-      document.querySelectorAll("[data-vton-size]").forEach((b) => b.classList.toggle("active", b === btn));
-      updateStage();
+      activeType = btn.dataset.vtonType;
+      document.querySelectorAll("[data-vton-type]").forEach((b) => b.classList.toggle("active", b === btn));
     });
   });
 
-  const prevBtn = document.getElementById("railPrev");
-  const nextBtn = document.getElementById("railNext");
-  if (prevBtn) prevBtn.addEventListener("click", () => { activeIdx = (activeIdx - 1 + rackGarments.length) % rackGarments.length; updateStage(); });
-  if (nextBtn) nextBtn.addEventListener("click", () => { activeIdx = (activeIdx + 1) % rackGarments.length; updateStage(); });
-
-  // Sync pause class on boutique container
-  const pauseBtn = container.querySelector('[data-pause-canvas="vton"]');
-  if (pauseBtn) {
-    pauseBtn.addEventListener("click", () => {
-      container.classList.toggle("paused", simPaused.vton);
+  document.querySelectorAll("[data-vton-size]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      vtonSize = btn.dataset.vtonSize;
+      document.querySelectorAll("[data-vton-size]").forEach((b) => b.classList.toggle("active", b === btn));
     });
+  });
+
+  canvas.addEventListener("mousemove", (e) => {
+    const r = canvas.getBoundingClientRect();
+    hover.x = ((e.clientX - r.left) / r.width) * canvas.width;
+    hover.y = ((e.clientY - r.top) / r.height) * canvas.height;
+  });
+  canvas.addEventListener("mouseleave", () => { hover.x = -1; hover.y = -1; });
+
+  const particles = Array.from({ length: 30 }, (_, i) => ({
+    x: ((i * 197) % 1060) + 30,
+    y: ((i * 131) % 720) + 40,
+    r: 1.4 + (i % 3) * 0.85,
+    speed: 0.25 + (i % 4) * 0.14
+  }));
+
+  function traceGarmentSilhouette(type, cx, cy, s, yaw) {
+    const dx = yaw * 14;
+    ctx.beginPath();
+    if (type === "tshirt") {
+      const sh = 148 * s, ch = 120 * s, wa = 104 * s;
+      ctx.moveTo(cx - 38 + dx * 0.2, cy - 175);
+      ctx.bezierCurveTo(cx - 18, cy - 150, cx + 18, cy - 150, cx + 38 + dx * 0.2, cy - 175);
+      ctx.lineTo(cx + sh + dx * 0.3, cy - 135);
+      ctx.lineTo(cx + sh + 52, cy - 45);
+      ctx.lineTo(cx + sh + 2, cy - 22);
+      ctx.lineTo(cx + ch, cy - 62);
+      ctx.bezierCurveTo(cx + wa, cy + 45, cx + wa + 6, cy + 120, cx + wa + 10 - dx * 0.2, cy + 185);
+      ctx.quadraticCurveTo(cx, cy + 204, cx - wa - 10 - dx * 0.2, cy + 185);
+      ctx.bezierCurveTo(cx - wa - 6, cy + 120, cx - wa, cy + 45, cx - ch, cy - 62);
+      ctx.lineTo(cx - sh - 2, cy - 22);
+      ctx.lineTo(cx - sh - 52, cy - 45);
+      ctx.lineTo(cx - sh + dx * 0.3, cy - 135);
+    } else if (type === "jacket") {
+      const sh = 158 * s, wa = 114 * s;
+      ctx.moveTo(cx - 42 + dx * 0.2, cy - 188);
+      ctx.lineTo(cx, cy - 148);
+      ctx.lineTo(cx + 42 + dx * 0.2, cy - 188);
+      ctx.lineTo(cx + sh + dx * 0.3, cy - 142);
+      ctx.bezierCurveTo(cx + sh + 56, cy - 60, cx + sh + 66, cy + 75, cx + sh + 48, cy + 165);
+      ctx.lineTo(cx + sh + 4, cy + 172);
+      ctx.lineTo(cx + wa + 14, cy - 35);
+      ctx.lineTo(cx + wa + 16 - dx * 0.2, cy + 190);
+      ctx.quadraticCurveTo(cx, cy + 206, cx - wa - 16 - dx * 0.2, cy + 190);
+      ctx.lineTo(cx - wa - 14, cy - 35);
+      ctx.lineTo(cx - sh - 4, cy + 172);
+      ctx.lineTo(cx - sh - 48, cy + 165);
+      ctx.bezierCurveTo(cx - sh - 66, cy + 75, cx - sh - 56, cy - 60, cx - sh + dx * 0.3, cy - 142);
+    } else if (type === "skirt") {
+      const wa = 98 * s, hem = 198 * s;
+      ctx.moveTo(cx - wa + dx * 0.2, cy - 150);
+      ctx.quadraticCurveTo(cx, cy - 138, cx + wa + dx * 0.2, cy - 150);
+      ctx.bezierCurveTo(cx + wa + 36, cy - 45, cx + hem - 18, cy + 85, cx + hem - dx * 0.25, cy + 192);
+      ctx.quadraticCurveTo(cx, cy + 220, cx - hem - dx * 0.25, cy + 192);
+      ctx.bezierCurveTo(cx - hem + 18, cy + 85, cx - wa - 36, cy - 45, cx - wa + dx * 0.2, cy - 150);
+    } else {
+      // dress
+      const sh = 128 * s, wa = 88 * s, hem = 186 * s;
+      ctx.moveTo(cx - 34 + dx * 0.2, cy - 196);
+      ctx.quadraticCurveTo(cx, cy - 170, cx + 34 + dx * 0.2, cy - 196);
+      ctx.lineTo(cx + sh + dx * 0.25, cy - 158);
+      ctx.lineTo(cx + sh + 28, cy - 82);
+      ctx.lineTo(cx + sh - 12, cy - 68);
+      ctx.bezierCurveTo(cx + wa + 8, cy - 25, cx + wa, cy + 5, cx + wa, cy + 18);
+      ctx.bezierCurveTo(cx + wa + 42, cy + 85, cx + hem - 16, cy + 155, cx + hem - dx * 0.25, cy + 218);
+      ctx.quadraticCurveTo(cx, cy + 242, cx - hem - dx * 0.25, cy + 218);
+      ctx.bezierCurveTo(cx - hem + 16, cy + 155, cx - wa - 42, cy + 85, cx - wa, cy + 18);
+      ctx.bezierCurveTo(cx - wa, cy + 5, cx - wa - 8, cy - 25, cx - sh + 12, cy - 68);
+      ctx.lineTo(cx - sh - 28, cy - 82);
+      ctx.lineTo(cx - sh + dx * 0.25, cy - 158);
+    }
+    ctx.closePath();
   }
 
-  // Re-render garment names when language switches
-  langButtons.forEach((btn) => btn.addEventListener("click", () => setTimeout(updateStage, 0)));
+  function drawCallout(x1, y1, x2, y2, text, color, alignRight) {
+    ctx.save();
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath(); ctx.arc(x1, y1, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x1, y1, 11, 0, Math.PI * 2); ctx.stroke();
 
-  // Smooth auto-slide every 3.6s unless paused
-  setInterval(() => {
-    if (!simPaused.vton) {
-      activeIdx = (activeIdx + 1) % rackGarments.length;
-      updateStage();
+    const midX = x1 + (x2 - x1) * 0.55;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(x1 + (alignRight ? 11 : -11), y1);
+    ctx.lineTo(midX, y2);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    ctx.font = "600 16px 'JetBrains Mono', monospace";
+    const tw = ctx.measureText(text).width + 24;
+    const bx = alignRight ? x2 : x2 - tw;
+    ctx.fillStyle = "rgba(6, 13, 28, 0.88)";
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.roundRect(bx, y2 - 17, tw, 34, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f1f5f9";
+    ctx.fillText(text, bx + 12, y2 + 5);
+    ctx.restore();
+  }
+
+  function draw() {
+    if (!simPaused.vton) t += 0.018;
+    const w = canvas.width, h = canvas.height;
+    const cfg = sizeConfig[vtonSize];
+    const meta = typeMeta[activeType];
+
+    // Deep studio navy backdrop matching QoS & Rover
+    const bg = ctx.createRadialGradient(w * 0.5, h * 0.48, 40, w * 0.5, h * 0.5, w * 0.68);
+    bg.addColorStop(0, "#101f3a");
+    bg.addColorStop(0.6, "#091224");
+    bg.addColorStop(1, "#050a16");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.065)";
+    ctx.lineWidth = 1;
+    for (let x = 40; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 40; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    particles.forEach((p) => {
+      const py = (p.y - t * 16 * p.speed + h) % h;
+      ctx.fillStyle = "rgba(125, 211, 252, 0.24)";
+      ctx.beginPath(); ctx.arc(p.x, py, p.r, 0, Math.PI * 2); ctx.fill();
+    });
+
+    const yaw = hover.x > 0 ? ((hover.x / w) - 0.5) * 1.3 : Math.sin(t * 0.7) * 0.42;
+    const cx = w * 0.5 + yaw * 12;
+    const cy = h * 0.48;
+
+    // 360° Orbital Turntable Ring
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(cx, cy + 240, 225, 34, 0, 0, Math.PI * 2); ctx.stroke();
+    const ox = cx + Math.cos(t * 1.1) * 225;
+    const oy = cy + 240 + Math.sin(t * 1.1) * 34;
+    ctx.fillStyle = cfg.primary;
+    ctx.shadowColor = cfg.primary;
+    ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.arc(ox, oy, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // 3D Sculpted Garment Mesh + Thermal Fit Heatmap
+    ctx.save();
+    traceGarmentSilhouette(activeType, cx, cy, cfg.scale, yaw);
+    const fillGrad = ctx.createLinearGradient(cx - 190, cy - 180, cx + 190, cy + 210);
+    fillGrad.addColorStop(0, "rgba(125, 211, 252, 0.22)");
+    fillGrad.addColorStop(0.5, cfg.primary + "22");
+    fillGrad.addColorStop(1, "rgba(99, 102, 241, 0.22)");
+    ctx.fillStyle = fillGrad;
+    ctx.fill();
+    ctx.clip();
+
+    // Thermal Fit Heatmap blooms
+    const hmY = activeType === "skirt" ? cy - 25 : cy - 55;
+    const hm1 = ctx.createRadialGradient(cx, hmY, 14, cx, hmY, 190 * cfg.scale);
+    hm1.addColorStop(0, cfg.heatCore);
+    hm1.addColorStop(0.55, cfg.heatMid);
+    hm1.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = hm1;
+    ctx.fillRect(cx - 280, cy - 240, 560, 500);
+
+    // 3D Latitude & Longitude Mesh Ribs
+    ctx.strokeStyle = "rgba(186, 230, 253, 0.22)";
+    ctx.lineWidth = 1.3;
+    for (let ry = -180; ry <= 220; ry += 26) {
+      ctx.beginPath();
+      ctx.moveTo(cx - 240, cy + ry);
+      ctx.quadraticCurveTo(cx + yaw * 24, cy + ry + 20, cx + 240, cy + ry);
+      ctx.stroke();
     }
-  }, 3600);
+    for (let rx = -150; rx <= 150; rx += 34) {
+      ctx.beginPath();
+      ctx.moveTo(cx + rx * 0.65 + yaw * 12, cy - 220);
+      ctx.quadraticCurveTo(cx + rx + yaw * 26, cy, cx + rx * 0.9 - yaw * 10, cy + 250);
+      ctx.stroke();
+    }
 
-  updateStage();
+    // Smooth SegFormer Volumetric Scan Plane
+    const scanY = cy - 190 + ((Math.sin(t * 1.35) + 1) * 0.5) * 400;
+    const beam = ctx.createLinearGradient(cx, scanY - 38, cx, scanY + 10);
+    beam.addColorStop(0, "rgba(34,211,238,0)");
+    beam.addColorStop(0.85, cfg.primary + "55");
+    beam.addColorStop(1, "#ffffff");
+    ctx.fillStyle = beam;
+    ctx.fillRect(cx - 250, scanY - 38, 500, 48);
+    ctx.restore();
+
+    // Glowing Neon Contour
+    ctx.save();
+    traceGarmentSilhouette(activeType, cx, cy, cfg.scale, yaw);
+    ctx.strokeStyle = cfg.primary;
+    ctx.lineWidth = 2.6;
+    ctx.shadowColor = cfg.primary;
+    ctx.shadowBlur = 16;
+    ctx.stroke();
+    ctx.restore();
+
+    // Clean Non-Overlapping Architectural Callouts
+    const yA = activeType === "skirt" ? cy - 105 : cy - 110;
+    const yB = activeType === "skirt" ? cy + 95 : cy + 90;
+    drawCallout(cx - 98 * cfg.scale, yA, 225, yA - 24, `${meta.zoneA} ${meta.confA}`, cfg.primary, false);
+    drawCallout(cx + 96 * cfg.scale, yB, w - 235, yB + 18, `${meta.zoneB} ${meta.confB}`, cfg.secondary, true);
+
+    // Bottom-left HUD Readout
+    const hudText = `${meta.tag} · ${cfg.label}`;
+    ctx.font = "500 18px 'JetBrains Mono', monospace";
+    const dtw = ctx.measureText(hudText).width;
+    ctx.fillStyle = "rgba(6, 13, 28, 0.88)";
+    ctx.strokeStyle = cfg.primary;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(28, h - 96, dtw + 38, 44, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#f1f5f9";
+    ctx.fillText(hudText, 47, h - 68);
+
+    requestAnimationFrame(draw);
+  }
+  draw();
 })();
 
 /* 2) Intelligent QoS Routing Topology Simulation */
